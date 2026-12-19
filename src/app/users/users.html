@@ -1,0 +1,63 @@
+<div class="flex flex-col gap-6">
+  <div class="flex flex-wrap items-end justify-between gap-3">
+    <div>
+      <h1 class="page-title">{{ 'users.title' | t }}</h1>
+      <p class="page-subtitle">{{ 'users.subtitle' | t }}</p>
+    </div>
+    <a class="btn btn-primary" routerLink="/users/new">+ {{ 'users.new' | t }}</a>
+  </div>
+
+  @if (loading) {
+    <div class="flex items-center gap-3 text-sm text-stone-500">
+      <span class="spinner"></span> {{ 'users.loading' | t }}
+    </div>
+  } @else if (error) {
+    <p class="alert-error">{{ error }}</p>
+  } @else if (users.length === 0) {
+    <div class="empty-state">
+      <span class="text-3xl">👥</span>
+      <p>{{ 'users.empty' | t }}</p>
+    </div>
+  } @else {
+    <div class="card overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>{{ 'users.colUser' | t }}</th>
+              <th>{{ 'users.colRole' | t }}</th>
+              <th>{{ 'families.colFamily' | t }}</th>
+              <th>{{ 'persons.colStatus' | t }}</th>
+              <th class="text-end">{{ 'common.actions' | t }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (user of users; track user.id) {
+              <tr>
+                <td>
+                  <div class="font-medium text-stone-900">{{ user.name }}</div>
+                  <div class="text-xs text-stone-500">{{ user.email }}</div>
+                </td>
+                <td><span [class]="roleBadge(user.role)">{{ user.role }}</span></td>
+                <td class="text-stone-500">{{ familyName(user) }}</td>
+                <td>
+                  <span [class]="user.is_active ? 'badge badge-success' : 'badge badge-neutral'">
+                    {{ (user.is_active ? 'common.active' : 'common.inactive') | t }}
+                  </span>
+                </td>
+                <td>
+                  <div class="flex justify-end gap-2">
+                    <a class="btn btn-secondary btn-sm" [routerLink]="['/users', user.id, 'edit']">{{ 'common.edit' | t }}</a>
+                    @if (!isSelf(user) && !isSuperUser(user)) {
+                      <button class="btn btn-danger btn-sm" type="button" (click)="remove(user)">{{ 'common.delete' | t }}</button>
+                    }
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  }
+</div>

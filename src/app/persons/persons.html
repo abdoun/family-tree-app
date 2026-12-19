@@ -1,0 +1,66 @@
+<div class="flex flex-col gap-6">
+  <div class="flex flex-wrap items-end justify-between gap-3">
+    <div>
+      <h1 class="page-title">{{ 'persons.title' | t }}</h1>
+      <p class="page-subtitle">{{ 'persons.subtitle' | t }}</p>
+    </div>
+    @if (canCreate) {
+      <a class="btn btn-primary" routerLink="/persons/new">+ {{ 'persons.new' | t }}</a>
+    }
+  </div>
+
+  @if (loading) {
+    <div class="flex items-center gap-3 text-sm text-stone-500">
+      <span class="spinner"></span> {{ 'persons.loading' | t }}
+    </div>
+  } @else if (error) {
+    <p class="alert-error">{{ error }}</p>
+  } @else if (persons.length === 0) {
+    <div class="empty-state">
+      <span class="text-3xl">👤</span>
+      <p>{{ 'persons.empty' | t }}</p>
+    </div>
+  } @else {
+    <div class="card overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>{{ 'persons.colName' | t }}</th>
+              <th>{{ 'persons.colGender' | t }}</th>
+              <th>{{ 'persons.colStatus' | t }}</th>
+              <th>{{ 'families.colFamily' | t }}</th>
+              <th class="text-end">{{ 'common.actions' | t }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (person of persons; track person.id) {
+              <tr>
+                <td class="font-medium text-stone-900">{{ person.name }}</td>
+                <td>
+                  <span [class]="genderBadge(person.gender)">{{ (person.gender === 'f' ? 'common.female' : 'common.male') | t }}</span>
+                </td>
+                <td>
+                  <span [class]="person.status ? 'badge badge-success' : 'badge badge-neutral'">
+                    {{ (person.status ? 'common.active' : 'common.inactive') | t }}
+                  </span>
+                </td>
+                <td class="text-stone-500">{{ familyName(person.family_id) }}</td>
+                <td>
+                  <div class="flex justify-end gap-2">
+                    @if (canEdit(person)) {
+                      <a class="btn btn-secondary btn-sm" [routerLink]="['/persons', person.id, 'edit']">{{ 'common.edit' | t }}</a>
+                    }
+                    @if (canDelete(person)) {
+                      <button class="btn btn-danger btn-sm" type="button" (click)="remove(person)">{{ 'common.delete' | t }}</button>
+                    }
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  }
+</div>

@@ -1,0 +1,73 @@
+<div class="flex flex-col gap-6">
+  <div>
+    <h1 class="page-title">{{ 'tree.title' | t }}</h1>
+    <p class="page-subtitle">{{ 'tree.subtitle' | t }}</p>
+  </div>
+
+  @if (loading) {
+    <div class="flex items-center gap-3 text-sm text-stone-500">
+      <span class="spinner"></span> {{ 'tree.loading' | t }}
+    </div>
+  } @else if (error) {
+    <p class="alert-error">{{ error }}</p>
+  } @else if (familyNodes.length === 0) {
+    <div class="empty-state">
+      <span class="text-3xl">🌳</span>
+      <p>{{ 'tree.empty' | t }}</p>
+    </div>
+  } @else {
+    @for (familyNode of familyNodes; track familyNode.family.id) {
+      <section class="card overflow-hidden">
+        <header class="flex flex-wrap items-center gap-3 border-b border-stone-200 bg-stone-50 px-4 py-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-100 text-base">📁</span>
+          <h2 class="font-display text-lg font-semibold text-stone-900">{{ familyNode.family.name }}</h2>
+          <span class="badge badge-neutral">{{ familyNode.nodes.length }} {{ 'tree.members' | t }}</span>
+          @if (familyNode.family.description) {
+            <p class="w-full text-xs text-stone-500 sm:ms-auto sm:w-auto">{{ familyNode.family.description }}</p>
+          }
+        </header>
+
+        <div class="flex flex-col gap-2 p-4">
+          @if (familyNode.nodes.length === 0) {
+            <p class="text-sm text-stone-500">{{ 'tree.noPersons' | t }}</p>
+          }
+          @for (node of familyNode.nodes; track node.person.id) {
+            <div
+              [style.margin-inline-start.px]="node.depth * 28"
+              [class.border-s-2]="node.depth > 0"
+              [class.border-emerald-200]="node.depth > 0"
+              [class.ps-4]="node.depth > 0"
+            >
+              <div
+                class="flex items-start gap-3 rounded-lg border border-stone-200 bg-white p-3 transition hover:border-emerald-300 hover:shadow-sm"
+              >
+                <span [class]="avatarClass(node.person.gender)">{{ initials(node.person.name) }}</span>
+                <div class="min-w-0 flex-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-medium text-stone-900">{{ node.person.name }}</span>
+                    <span [class]="node.person.status ? 'badge badge-success' : 'badge badge-neutral'">
+                      {{ (node.person.status ? 'common.active' : 'common.inactive') | t }}
+                    </span>
+                  </div>
+                  <p class="mt-0.5 text-xs text-stone-500">
+                    {{ (node.person.gender === 'f' ? 'common.female' : 'common.male') | t }}
+                    · {{ 'tree.born' | t }} {{ node.person.born_date || '—' }}
+                    @if (node.person.died_date) {
+                      · {{ 'tree.died' | t }} {{ node.person.died_date }}
+                    }
+                  </p>
+                  @if (spouseName(node.person); as spouse) {
+                    <p class="mt-1 text-xs text-stone-600">💍 {{ 'tree.spouse' | t }}: {{ spouse }}</p>
+                  }
+                  @if (node.person.notes) {
+                    <p class="mt-1 text-xs text-stone-400 italic">{{ node.person.notes }}</p>
+                  }
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      </section>
+    }
+  }
+</div>

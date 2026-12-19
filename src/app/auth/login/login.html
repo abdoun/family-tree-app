@@ -1,0 +1,47 @@
+<div class="flex min-h-[70vh] items-center justify-center">
+  <div class="card w-full max-w-md p-8">
+    <div class="mb-6 flex flex-col items-center text-center">
+      <app-logo [size]="48" />
+      <h1 class="mt-4 font-display text-2xl font-semibold text-stone-900">{{ 'auth.welcomeBack' | t }}</h1>
+      <p class="mt-1 text-sm text-stone-500">{{ 'auth.signInSubtitle' | t }}</p>
+    </div>
+
+    <form class="flex flex-col gap-4" (ngSubmit)="submit()">
+      <label class="label">
+        {{ 'common.email' | t }}
+        <input
+          class="input"
+          type="email"
+          name="email"
+          [(ngModel)]="email"
+          [placeholder]="'auth.emailPlaceholder' | t"
+          required
+        />
+      </label>
+      <label class="label">
+        {{ 'common.password' | t }}
+        <input
+          class="input"
+          type="password"
+          name="password"
+          [(ngModel)]="password"
+          placeholder="••••••••"
+          required
+        />
+      </label>
+
+      @if (error) {
+        <p class="alert-error">{{ error }}</p>
+      }
+
+      <button class="btn btn-primary w-full" type="submit" [disabled]="loading">
+        {{ (loading ? 'auth.signingIn' : 'auth.signIn') | t }}
+      </button>
+    </form>
+
+    <p class="mt-6 text-center text-sm text-stone-500">
+      {{ 'auth.newHere' | t }}
+      <a class="font-medium text-emerald-700 hover:underline" routerLink="/register">{{ 'auth.createAccountLink' | t }}</a>
+    </p>
+  </div>
+</div>

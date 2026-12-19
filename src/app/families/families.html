@@ -1,0 +1,58 @@
+<div class="flex flex-col gap-6">
+  <div class="flex flex-wrap items-end justify-between gap-3">
+    <div>
+      <h1 class="page-title">{{ 'families.title' | t }}</h1>
+      <p class="page-subtitle">{{ 'families.subtitle' | t }}</p>
+    </div>
+    @if (canCreate) {
+      <a class="btn btn-primary" routerLink="/families/new">+ {{ 'families.new' | t }}</a>
+    }
+  </div>
+
+  @if (loading) {
+    <div class="flex items-center gap-3 text-sm text-stone-500">
+      <span class="spinner"></span> {{ 'families.loading' | t }}
+    </div>
+  } @else if (error) {
+    <p class="alert-error">{{ error }}</p>
+  } @else if (families.length === 0) {
+    <div class="empty-state">
+      <span class="text-3xl">📁</span>
+      <p>{{ 'families.empty' | t }}</p>
+    </div>
+  } @else {
+    <div class="card overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>{{ 'families.colFamily' | t }}</th>
+              <th>{{ 'families.colDescription' | t }}</th>
+              <th>{{ 'families.colMembers' | t }}</th>
+              <th class="text-end">{{ 'common.actions' | t }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (family of families; track family.id) {
+              <tr>
+                <td class="font-medium text-stone-900">{{ family.name }}</td>
+                <td class="text-stone-500">{{ family.description || '—' }}</td>
+                <td>
+                  <span class="badge badge-neutral">{{ family.persons_count ?? 0 }}</span>
+                </td>
+                <td>
+                  <div class="flex justify-end gap-2">
+                    @if (canEdit(family)) {
+                      <a class="btn btn-secondary btn-sm" [routerLink]="['/families', family.id, 'edit']">{{ 'common.edit' | t }}</a>
+                      <button class="btn btn-danger btn-sm" type="button" (click)="remove(family)">{{ 'common.delete' | t }}</button>
+                    }
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  }
+</div>

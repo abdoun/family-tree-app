@@ -1,0 +1,73 @@
+<div class="card mx-auto w-full max-w-2xl p-6">
+  <h1 class="page-title">{{ (editing ? 'userForm.editTitle' : 'userForm.newTitle') | t }}</h1>
+  <p class="page-subtitle">{{ 'userForm.subtitle' | t }}</p>
+
+  <form class="mt-6 flex flex-col gap-6" (ngSubmit)="submit()">
+    <section class="grid gap-4 sm:grid-cols-2">
+      <h2 class="font-display text-lg font-semibold text-stone-900 sm:col-span-2">{{ 'userForm.sectionAccount' | t }}</h2>
+
+      <label class="label">
+        {{ 'common.name' | t }}
+        <input class="input" type="text" name="name" [(ngModel)]="name" [placeholder]="'userForm.namePlaceholder' | t" required />
+      </label>
+
+      <label class="label">
+        {{ 'common.email' | t }}
+        <input class="input" type="email" name="email" [(ngModel)]="email" [placeholder]="'userForm.emailPlaceholder' | t" required />
+      </label>
+
+      <label class="label">
+        {{ (editing ? 'userForm.newPasswordOptional' : 'common.password') | t }}
+        <input class="input" type="password" name="password" [(ngModel)]="password" [placeholder]="'userForm.passwordPlaceholder' | t" />
+      </label>
+
+      <label class="label">
+        {{ 'userForm.confirmPassword' | t }}
+        <input class="input" type="password" name="password_confirmation" [(ngModel)]="password_confirmation" />
+      </label>
+    </section>
+
+    <section class="grid gap-4 sm:grid-cols-2">
+      <h2 class="font-display text-lg font-semibold text-stone-900 sm:col-span-2">{{ 'userForm.sectionAccess' | t }}</h2>
+
+      <label class="label">
+        {{ 'users.colRole' | t }}
+        <select class="input" name="role" [(ngModel)]="role">
+          <option value="editor">{{ 'userForm.roleEditor' | t }}</option>
+          <option value="reader">{{ 'userForm.roleReader' | t }}</option>
+        </select>
+      </label>
+
+      <label class="label">
+        {{ 'userForm.family' | t }}
+        <select class="input" name="familyId" [(ngModel)]="familyId">
+          <option [value]="null">{{ 'userForm.none' | t }}</option>
+          @for (family of families; track family.id) {
+            <option [value]="family.id">{{ family.name }}</option>
+          }
+        </select>
+      </label>
+
+      <label class="flex items-center gap-2 text-sm font-medium text-stone-700 sm:col-span-2">
+        <input
+          class="h-4 w-4 rounded border-stone-300 text-emerald-600 focus:ring-emerald-600"
+          type="checkbox"
+          name="isActive"
+          [(ngModel)]="isActive"
+        />
+        {{ 'userForm.activeAccount' | t }}
+      </label>
+    </section>
+
+    @if (error) {
+      <p class="alert-error">{{ error }}</p>
+    }
+
+    <div class="flex items-center gap-2">
+      <button class="btn btn-primary" type="submit" [disabled]="loading">
+        {{ (loading ? 'userForm.saving' : 'userForm.save') | t }}
+      </button>
+      <a class="btn btn-secondary" routerLink="/users">{{ 'common.cancel' | t }}</a>
+    </div>
+  </form>
+</div>

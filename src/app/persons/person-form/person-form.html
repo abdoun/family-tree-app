@@ -1,0 +1,85 @@
+<div class="card mx-auto w-full max-w-2xl p-6">
+  <h1 class="page-title">{{ (editing ? 'personForm.editTitle' : 'personForm.newTitle') | t }}</h1>
+  <p class="page-subtitle">{{ 'personForm.subtitle' | t }}</p>
+
+  <form class="mt-6 flex flex-col gap-6" (ngSubmit)="submit()">
+    <section class="grid gap-4 sm:grid-cols-2">
+      <label class="label sm:col-span-2">
+        {{ 'common.name' | t }}
+        <input class="input" type="text" name="name" [(ngModel)]="name" [placeholder]="'personForm.namePlaceholder' | t" required />
+      </label>
+
+      <label class="label">
+        {{ 'personForm.gender' | t }}
+        <select class="input" name="gender" [(ngModel)]="gender">
+          <option value="m">{{ 'common.male' | t }}</option>
+          <option value="f">{{ 'common.female' | t }}</option>
+        </select>
+      </label>
+
+      <label class="flex items-center gap-2 self-end pb-2 text-sm font-medium text-stone-700">
+        <input
+          class="h-4 w-4 rounded border-stone-300 text-emerald-600 focus:ring-emerald-600"
+          type="checkbox"
+          name="status"
+          [(ngModel)]="status"
+        />
+        {{ 'personForm.activeMember' | t }}
+      </label>
+
+      <label class="label">
+        {{ 'personForm.bornDate' | t }}
+        <input class="input" type="date" name="bornDate" [(ngModel)]="bornDate" />
+      </label>
+
+      <label class="label">
+        {{ 'personForm.diedDate' | t }}
+        <input class="input" type="date" name="diedDate" [(ngModel)]="diedDate" />
+      </label>
+    </section>
+
+    <section class="grid gap-4 sm:grid-cols-2">
+      <h2 class="font-display text-lg font-semibold text-stone-900 sm:col-span-2">{{ 'personForm.sectionFamily' | t }}</h2>
+
+      <label class="label">
+        {{ 'personForm.family' | t }}
+        <select class="input" name="familyId" [(ngModel)]="familyId" [disabled]="editing">
+          @for (family of families; track family.id) {
+            <option [value]="family.id">{{ family.name }}</option>
+          }
+        </select>
+      </label>
+
+      <label class="label">
+        {{ 'personForm.parentOptional' | t }}
+        <select class="input" name="parentId" [(ngModel)]="parentId">
+          <option [value]="null">—</option>
+          @for (p of parentOptions(); track p.id) {
+            <option [value]="p.id">{{ p.name }}</option>
+          }
+        </select>
+      </label>
+
+      <label class="label sm:col-span-2">
+        {{ 'personForm.spouseName' | t }}
+        <input class="input" type="text" name="spouseName" [(ngModel)]="spouseName" [placeholder]="'personForm.spousePlaceholder' | t" />
+      </label>
+    </section>
+
+    <label class="label">
+      {{ 'personForm.notes' | t }}
+      <textarea class="input" name="notes" [(ngModel)]="notes" rows="3" [placeholder]="'personForm.notesPlaceholder' | t"></textarea>
+    </label>
+
+    @if (error) {
+      <p class="alert-error">{{ error }}</p>
+    }
+
+    <div class="flex items-center gap-2">
+      <button class="btn btn-primary" type="submit" [disabled]="loading">
+        {{ (loading ? 'personForm.saving' : 'personForm.save') | t }}
+      </button>
+      <a class="btn btn-secondary" routerLink="/persons">{{ 'common.cancel' | t }}</a>
+    </div>
+  </form>
+</div>
