@@ -10,10 +10,12 @@ import { Persons } from './persons/persons';
 import { PersonForm } from './persons/person-form/person-form';
 import { Users } from './users/users';
 import { UserForm } from './users/user-form/user-form';
+import { Privacy } from './privacy/privacy';
 
 export const routes: Routes = [
   { path: 'login', component: Login },
   { path: 'register', component: Register },
+  { path: 'privacy', component: Privacy },
   { path: '', pathMatch: 'full', redirectTo: 'tree' },
   { path: 'tree', component: Tree, canActivate: [AuthGuard] },
   { path: 'families', component: Families, canActivate: [AuthGuard] },

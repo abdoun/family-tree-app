@@ -142,6 +142,28 @@ export const en = {
   'common.active': 'Active',
   'common.inactive': 'Inactive',
   'common.error': 'Something went wrong. Please try again.',
+
+  // Demo & footer
+  'demo.badge': 'Demo version',
+  'demo.title': 'Demo version.',
+  'demo.warning': 'Do not enter personal or real data — use fictional test values only.',
+  'demo.seeThe': 'See the',
+  'demo.privacyNotes': 'privacy notes',
+  'demo.forDetails': 'for details.',
+  'demo.encryptionHint': 'Sensitive data is stored encrypted.',
+  'footer.demoApplication': 'demo application',
+
+  // Privacy
+  'privacy.title': 'Privacy notes',
+  'privacy.intro': 'Family Tree App is a demo application. These notes summarize how the demo handles your data.',
+  'privacy.demoTitle': 'Use fictional data only',
+  'privacy.demoBody': 'Do not enter personal or real data. Use fictional test values only. The demo database may be reset or discarded at any time.',
+  'privacy.encryptionTitle': 'Encrypted storage',
+  'privacy.encryptionBody': 'Sensitive fields (names, dates, spouse names, notes, user names and emails) are stored encrypted in the database. The encryption is reversible: the API decrypts them only for authorized responses, so stored data is protected at rest. Encryption does not replace HTTPS for data in transit.',
+  'privacy.authTitle': 'Authentication',
+  'privacy.authBody': 'The session token (JWT) is kept in the browser localStorage. On shared machines use Logout when done; clearing site data also removes the token and the saved language.',
+  'privacy.trackingTitle': 'No tracking',
+  'privacy.trackingBody': 'No analytics or third-party trackers are included.',
 } as const;
 
 export type TranslationKey = keyof typeof en;

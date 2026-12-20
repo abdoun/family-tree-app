@@ -3,6 +3,7 @@
     <a class="flex items-center gap-2.5" routerLink="/tree">
       <app-logo [size]="30" />
       <span class="font-display text-lg font-semibold tracking-tight text-stone-900">{{ 'nav.brand' | t }}</span>
+      <span class="badge bg-amber-100 text-amber-800">{{ 'demo.badge' | t }}</span>
     </a>
 
     @if (currentUser) {

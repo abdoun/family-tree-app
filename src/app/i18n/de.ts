@@ -144,4 +144,26 @@ export const de: Record<TranslationKey, string> = {
   'common.active': 'Aktiv',
   'common.inactive': 'Inaktiv',
   'common.error': 'Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.',
+
+  // Demo & footer
+  'demo.badge': 'Demo-Version',
+  'demo.title': 'Demo-Version.',
+  'demo.warning': 'Geben Sie keine persönlichen oder echten Daten ein — verwenden Sie nur fiktive Testwerte.',
+  'demo.seeThe': 'Siehe',
+  'demo.privacyNotes': 'Datenschutzhinweise',
+  'demo.forDetails': 'für Details.',
+  'demo.encryptionHint': 'Sensible Daten werden verschlüsselt gespeichert.',
+  'footer.demoApplication': 'Demo-Anwendung',
+
+  // Privacy
+  'privacy.title': 'Datenschutzhinweise',
+  'privacy.intro': 'Die Family Tree App ist eine Demo-Anwendung. Diese Hinweise fassen zusammen, wie die Demo mit Ihren Daten umgeht.',
+  'privacy.demoTitle': 'Nur fiktive Daten verwenden',
+  'privacy.demoBody': 'Geben Sie keine persönlichen oder echten Daten ein. Verwenden Sie nur fiktive Testwerte. Die Demo-Datenbank kann jederzeit zurückgesetzt oder verworfen werden.',
+  'privacy.encryptionTitle': 'Verschlüsselte Speicherung',
+  'privacy.encryptionBody': 'Sensible Felder (Namen, Daten, Namen von Ehepartnern, Notizen, Benutzernamen und E-Mail-Adressen) werden verschlüsselt in der Datenbank gespeichert. Die Verschlüsselung ist umkehrbar: Die API entschlüsselt sie nur für autorisierte Antworten, sodass die gespeicherten Daten geschützt sind. Verschlüsselung ersetzt kein HTTPS für Daten während der Übertragung.',
+  'privacy.authTitle': 'Authentifizierung',
+  'privacy.authBody': 'Das Sitzungs-Token (JWT) liegt im localStorage des Browsers. Verwenden Sie auf gemeinsam genutzten Geräten am Ende „Abmelden“; das Löschen der Website-Daten entfernt auch Token und gespeicherte Sprache.',
+  'privacy.trackingTitle': 'Kein Tracking',
+  'privacy.trackingBody': 'Es sind keine Analyse-Tools oder Tracker von Drittanbietern enthalten.',
 };

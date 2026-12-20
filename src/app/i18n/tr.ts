@@ -144,4 +144,26 @@ export const tr: Record<TranslationKey, string> = {
   'common.active': 'Aktif',
   'common.inactive': 'Pasif',
   'common.error': 'Bir şeyler ters gitti. Lütfen tekrar deneyin.',
+
+  // Demo & footer
+  'demo.badge': 'Demo sürümü',
+  'demo.title': 'Demo sürümü.',
+  'demo.warning': 'Kişisel veya gerçek veri girmeyin — yalnızca kurgusal test değerleri kullanın.',
+  'demo.seeThe': 'Ayrıntılar için',
+  'demo.privacyNotes': 'gizlilik notlarına',
+  'demo.forDetails': 'bakın.',
+  'demo.encryptionHint': 'Hassas veriler şifrelenmiş olarak saklanır.',
+  'footer.demoApplication': 'demo uygulaması',
+
+  // Privacy
+  'privacy.title': 'Gizlilik notları',
+  'privacy.intro': 'Family Tree App bir demo uygulamasıdır. Bu notlar, demonun verilerinizi nasıl işlediğini özetler.',
+  'privacy.demoTitle': 'Yalnızca kurgusal veri kullanın',
+  'privacy.demoBody': 'Kişisel veya gerçek veri girmeyin. Yalnızca kurgusal test değerleri kullanın. Demo veritabanı her an sıfırlanabilir veya silinebilir.',
+  'privacy.encryptionTitle': 'Şifrelenmiş depolama',
+  'privacy.encryptionBody': 'Hassas alanlar (adlar, tarihler, eş adları, notlar, kullanıcı adları ve e-postaları) veritabanında şifrelenmiş olarak saklanır. Şifreleme geri döndürülebilir: API bunları yalnızca yetkili yanıtlar için çözer; böylece saklanan veriler korunur. Şifreleme, aktarım sırasındaki veriler için HTTPS yerine geçmez.',
+  'privacy.authTitle': 'Kimlik doğrulama',
+  'privacy.authBody': 'Oturum belirteci (JWT) tarayıcının localStorage alanında tutulur. Ortak kullanılan makinelerde işiniz bitince Çıkış yap kullanın; site verilerini temizlemek belirteci ve kayıtlı dili de siler.',
+  'privacy.trackingTitle': 'İzleme yok',
+  'privacy.trackingBody': 'Analiz veya üçüncü taraf izleyici içermez.',
 };

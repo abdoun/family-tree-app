@@ -1,4 +1,15 @@
 <app-nav />
-<main class="mx-auto w-full max-w-6xl px-4 py-6">
+<main class="mx-auto w-full max-w-6xl flex-1 px-4 py-6">
+  <div class="mb-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-2.5 text-sm text-amber-900" role="note">
+    <p>
+      <span class="font-semibold">{{ 'demo.title' | t }}</span>
+      {{ 'demo.warning' | t }}
+      {{ 'demo.seeThe' | t }}
+      <a class="font-medium underline underline-offset-2 hover:text-amber-950" routerLink="/privacy">{{ 'demo.privacyNotes' | t }}</a>
+      {{ 'demo.forDetails' | t }}
+    </p>
+    <p class="mt-0.5 text-xs text-amber-800/80">🔒 {{ 'demo.encryptionHint' | t }}</p>
+  </div>
   <router-outlet />
 </main>
+<app-footer />
