@@ -9,6 +9,7 @@
     @if (currentUser) {
       <nav class="flex items-center gap-1 text-sm font-medium text-stone-600">
         <a class="nav-link" routerLink="/tree" routerLinkActive="nav-link-active">{{ 'nav.tree' | t }}</a>
+        <a class="nav-link" routerLink="/diagram" routerLinkActive="nav-link-active">{{ 'nav.diagram' | t }}</a>
         <a class="nav-link" routerLink="/families" routerLinkActive="nav-link-active">{{ 'nav.families' | t }}</a>
         <a class="nav-link" routerLink="/persons" routerLinkActive="nav-link-active">{{ 'nav.persons' | t }}</a>
         @if (isSuper) {

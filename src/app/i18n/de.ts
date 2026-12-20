@@ -4,6 +4,7 @@ export const de: Record<TranslationKey, string> = {
   // Navigation
   'nav.brand': 'Stammbaum',
   'nav.tree': 'Baum',
+  'nav.diagram': 'Diagramm',
   'nav.families': 'Familien',
   'nav.persons': 'Personen',
   'nav.users': 'Benutzer',
@@ -144,6 +145,8 @@ export const de: Record<TranslationKey, string> = {
   'common.active': 'Aktiv',
   'common.inactive': 'Inaktiv',
   'common.error': 'Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.',
+  'common.save': 'Speichern',
+  'common.saving': 'Wird gespeichert...',
 
   // Demo & footer
   'demo.badge': 'Demo-Version',
@@ -154,6 +157,19 @@ export const de: Record<TranslationKey, string> = {
   'demo.forDetails': 'für Details.',
   'demo.encryptionHint': 'Sensible Daten werden verschlüsselt gespeichert.',
   'footer.demoApplication': 'Demo-Anwendung',
+
+  // Diagram
+  'diagram.title': 'Stammbaum-Diagramm',
+  'diagram.subtitle': 'Visuelle Ansicht jeder Familie. Fügen Sie Personen direkt an den Knoten hinzu, bearbeiten oder löschen Sie sie.',
+  'diagram.family': 'Familie',
+  'diagram.loading': 'Diagramm wird geladen...',
+  'diagram.empty': 'Noch keine Personen in dieser Familie.',
+  'diagram.addRoot': 'Erste Person hinzufügen',
+  'diagram.addChild': 'Kind hinzufügen',
+  'diagram.noFamilies': 'Keine Familien verfügbar.',
+  'personDialog.newTitle': 'Neue Person',
+  'personDialog.childTitle': 'Neues Kind',
+  'personDialog.editTitle': 'Person bearbeiten',
 
   // Privacy
   'privacy.title': 'Datenschutzhinweise',

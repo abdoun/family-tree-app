@@ -4,6 +4,7 @@ export const ar: Record<TranslationKey, string> = {
   // Navigation
   'nav.brand': 'شجرة العائلة',
   'nav.tree': 'الشجرة',
+  'nav.diagram': 'المخطط',
   'nav.families': 'العائلات',
   'nav.persons': 'الأشخاص',
   'nav.users': 'المستخدمون',
@@ -144,6 +145,8 @@ export const ar: Record<TranslationKey, string> = {
   'common.active': 'نشط',
   'common.inactive': 'غير نشط',
   'common.error': 'حدث خطأ. يرجى المحاولة مرة أخرى.',
+  'common.save': 'حفظ',
+  'common.saving': 'جارٍ الحفظ...',
 
   // Demo & footer
   'demo.badge': 'نسخة تجريبية',
@@ -154,6 +157,19 @@ export const ar: Record<TranslationKey, string> = {
   'demo.forDetails': 'للتفاصيل.',
   'demo.encryptionHint': 'تُخزَّن البيانات الحساسة مشفّرة.',
   'footer.demoApplication': 'تطبيق تجريبي',
+
+  // Diagram
+  'diagram.title': 'مخطط شجرة العائلة',
+  'diagram.subtitle': 'عرض مرئي لكل عائلة. أضف الأشخاص أو عدّلهم أو احذفهم مباشرة من العقد.',
+  'diagram.family': 'العائلة',
+  'diagram.loading': 'جارٍ تحميل المخطط...',
+  'diagram.empty': 'لا يوجد أشخاص في هذه العائلة بعد.',
+  'diagram.addRoot': 'إضافة أول شخص',
+  'diagram.addChild': 'إضافة طفل',
+  'diagram.noFamilies': 'لا توجد عائلات متاحة.',
+  'personDialog.newTitle': 'شخص جديد',
+  'personDialog.childTitle': 'طفل جديد',
+  'personDialog.editTitle': 'تعديل الشخص',
 
   // Privacy
   'privacy.title': 'ملاحظات الخصوصية',

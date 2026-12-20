@@ -4,6 +4,7 @@ export const tr: Record<TranslationKey, string> = {
   // Navigation
   'nav.brand': 'Aile Ağacı',
   'nav.tree': 'Ağaç',
+  'nav.diagram': 'Şema',
   'nav.families': 'Aileler',
   'nav.persons': 'Kişiler',
   'nav.users': 'Kullanıcılar',
@@ -144,6 +145,8 @@ export const tr: Record<TranslationKey, string> = {
   'common.active': 'Aktif',
   'common.inactive': 'Pasif',
   'common.error': 'Bir şeyler ters gitti. Lütfen tekrar deneyin.',
+  'common.save': 'Kaydet',
+  'common.saving': 'Kaydediliyor...',
 
   // Demo & footer
   'demo.badge': 'Demo sürümü',
@@ -154,6 +157,19 @@ export const tr: Record<TranslationKey, string> = {
   'demo.forDetails': 'bakın.',
   'demo.encryptionHint': 'Hassas veriler şifrelenmiş olarak saklanır.',
   'footer.demoApplication': 'demo uygulaması',
+
+  // Diagram
+  'diagram.title': 'Aile ağacı şeması',
+  'diagram.subtitle': 'Her ailenin görsel görünümü. Kişileri doğrudan düğümler üzerinden ekleyin, düzenleyin veya silin.',
+  'diagram.family': 'Aile',
+  'diagram.loading': 'Şema yükleniyor...',
+  'diagram.empty': 'Bu ailede henüz kişi yok.',
+  'diagram.addRoot': 'İlk kişiyi ekle',
+  'diagram.addChild': 'Çocuk ekle',
+  'diagram.noFamilies': 'Kullanılabilir aile yok.',
+  'personDialog.newTitle': 'Yeni kişi',
+  'personDialog.childTitle': 'Yeni çocuk',
+  'personDialog.editTitle': 'Kişiyi düzenle',
 
   // Privacy
   'privacy.title': 'Gizlilik notları',

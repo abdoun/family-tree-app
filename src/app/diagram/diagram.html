@@ -1,0 +1,214 @@
+<div class="flex flex-col gap-6">
+  <div class="flex flex-wrap items-end justify-between gap-3">
+    <div>
+      <h1 class="page-title">{{ 'diagram.title' | t }}</h1>
+      <p class="page-subtitle">{{ 'diagram.subtitle' | t }}</p>
+    </div>
+    @if (families.length > 0) {
+      <label class="label w-full max-w-xs">
+        {{ 'diagram.family' | t }}
+        <select class="input" name="family" [(ngModel)]="familyId" (ngModelChange)="onFamilyChange()">
+          @for (family of families; track family.id) {
+            <option [value]="family.id">{{ family.name }}</option>
+          }
+        </select>
+      </label>
+    }
+  </div>
+
+  @if (loading) {
+    <div class="flex items-center gap-3 text-sm text-stone-500">
+      <span class="spinner"></span> {{ 'diagram.loading' | t }}
+    </div>
+  } @else if (error) {
+    <p class="alert-error">{{ error }}</p>
+  } @else if (families.length === 0) {
+    <div class="empty-state">
+      <span class="text-3xl">🌳</span>
+      <p>{{ 'diagram.noFamilies' | t }}</p>
+    </div>
+  } @else {
+    <div class="card overflow-x-auto p-6">
+      @if (roots.length === 0) {
+        <div class="empty-state border-0 bg-transparent">
+          <span class="text-3xl">🌱</span>
+          <p>{{ 'diagram.empty' | t }}</p>
+          @if (canEdit) {
+            <button class="btn btn-primary btn-sm" type="button" (click)="openAddRoot()">
+              + {{ 'diagram.addRoot' | t }}
+            </button>
+          }
+        </div>
+      } @else {
+        <div class="flex min-w-max items-start justify-center gap-10">
+          @for (root of roots; track root.id) {
+            <ng-container [ngTemplateOutlet]="branch" [ngTemplateOutletContext]="{ $implicit: root }" />
+          }
+        </div>
+
+        @if (canEdit) {
+          <div class="mt-8 flex justify-center">
+            <button class="btn btn-secondary btn-sm" type="button" (click)="openAddRoot()">
+              + {{ 'diagram.addRoot' | t }}
+            </button>
+          </div>
+        }
+      }
+    </div>
+  }
+</div>
+
+<!-- Recursive branch: one person card plus its children -->
+<ng-template #branch let-person>
+  <div class="branch">
+    <div class="node-card flex w-52 flex-col gap-1.5 rounded-xl border border-stone-200 bg-white p-3 shadow-sm">
+      <div class="flex items-center gap-2">
+        <span [class]="avatarClass(person.gender)">{{ initials(person.name) }}</span>
+        <div class="min-w-0 flex-1">
+          <div class="truncate font-medium text-stone-900" [title]="person.name">{{ person.name }}</div>
+          <div class="text-xs text-stone-500">
+            {{ (person.gender === 'f' ? 'common.female' : 'common.male') | t }}
+            @if (person.born_date) {
+              · {{ person.born_date }}
+            }
+          </div>
+        </div>
+      </div>
+
+      @if (person.died_date) {
+        <div class="text-xs text-stone-500">{{ 'tree.died' | t }}: {{ person.died_date }}</div>
+      }
+      @if (person.spouse_name) {
+        <div class="truncate text-xs text-stone-600" [title]="person.spouse_name">💍 {{ 'tree.spouse' | t }}: {{ person.spouse_name }}</div>
+      }
+
+      <div class="flex items-center justify-between gap-1">
+        <span [class]="person.status ? 'badge badge-success' : 'badge badge-neutral'">
+          {{ (person.status ? 'common.active' : 'common.inactive') | t }}
+        </span>
+
+        @if (canEdit) {
+          <div class="flex items-center gap-1">
+            <button
+              class="node-action"
+              type="button"
+              [title]="'diagram.addChild' | t"
+              [attr.aria-label]="'diagram.addChild' | t"
+              (click)="openAddChild(person)"
+            >
+              +
+            </button>
+            <button
+              class="node-action"
+              type="button"
+              [title]="'common.edit' | t"
+              [attr.aria-label]="'common.edit' | t"
+              (click)="openEdit(person)"
+            >
+              ✎
+            </button>
+            <button
+              class="node-action node-action-danger"
+              type="button"
+              [title]="'common.delete' | t"
+              [attr.aria-label]="'common.delete' | t"
+              (click)="remove(person)"
+            >
+              🗑
+            </button>
+          </div>
+        }
+      </div>
+    </div>
+
+    @if (person.children && person.children.length > 0) {
+      <div class="children">
+        @for (child of person.children; track child.id) {
+          <div class="child">
+            <ng-container [ngTemplateOutlet]="branch" [ngTemplateOutletContext]="{ $implicit: child }" />
+          </div>
+        }
+      </div>
+    }
+  </div>
+</ng-template>
+
+<!-- Person add/edit dialog -->
+@if (dialogOpen) {
+  <div class="fixed inset-0 z-50 flex items-center justify-center bg-stone-900/40 p-4" (click)="closeDialog()">
+    <div class="card max-h-[90vh] w-full max-w-lg overflow-y-auto p-6" (click)="$event.stopPropagation()">
+      <div class="flex items-center justify-between gap-3">
+        <h2 class="font-display text-xl font-semibold text-stone-900">{{ dialogTitleKey | t }}</h2>
+        <button class="btn btn-secondary btn-sm" type="button" (click)="closeDialog()" aria-label="Close">✕</button>
+      </div>
+
+      <form class="mt-4 flex flex-col gap-4" (ngSubmit)="save()">
+        <div class="grid gap-4 sm:grid-cols-2">
+          <label class="label sm:col-span-2">
+            {{ 'common.name' | t }}
+            <input class="input" type="text" name="dialogName" [(ngModel)]="name" [placeholder]="'personForm.namePlaceholder' | t" required />
+          </label>
+
+          <label class="label">
+            {{ 'personForm.gender' | t }}
+            <select class="input" name="dialogGender" [(ngModel)]="gender">
+              <option value="m">{{ 'common.male' | t }}</option>
+              <option value="f">{{ 'common.female' | t }}</option>
+            </select>
+          </label>
+
+          <label class="flex items-center gap-2 self-end pb-2 text-sm font-medium text-stone-700">
+            <input
+              class="h-4 w-4 rounded border-stone-300 text-emerald-600 focus:ring-emerald-600"
+              type="checkbox"
+              name="dialogStatus"
+              [(ngModel)]="status"
+            />
+            {{ 'personForm.activeMember' | t }}
+          </label>
+
+          <label class="label">
+            {{ 'personForm.bornDate' | t }}
+            <input class="input" type="date" name="dialogBorn" [(ngModel)]="bornDate" />
+          </label>
+
+          <label class="label">
+            {{ 'personForm.diedDate' | t }}
+            <input class="input" type="date" name="dialogDied" [(ngModel)]="diedDate" />
+          </label>
+
+          <label class="label sm:col-span-2">
+            {{ 'personForm.parentOptional' | t }}
+            <select class="input" name="dialogParent" [(ngModel)]="parentId">
+              <option [value]="null">—</option>
+              @for (p of parentOptions(); track p.id) {
+                <option [value]="p.id">{{ p.name }}</option>
+              }
+            </select>
+          </label>
+
+          <label class="label sm:col-span-2">
+            {{ 'personForm.spouseName' | t }}
+            <input class="input" type="text" name="dialogSpouse" [(ngModel)]="spouseName" [placeholder]="'personForm.spousePlaceholder' | t" />
+          </label>
+
+          <label class="label sm:col-span-2">
+            {{ 'personForm.notes' | t }}
+            <textarea class="input" name="dialogNotes" [(ngModel)]="notes" rows="2" [placeholder]="'personForm.notesPlaceholder' | t"></textarea>
+          </label>
+        </div>
+
+        @if (dialogError) {
+          <p class="alert-error">{{ dialogError }}</p>
+        }
+
+        <div class="flex items-center gap-2">
+          <button class="btn btn-primary" type="submit" [disabled]="saving">
+            {{ (saving ? 'common.saving' : 'common.save') | t }}
+          </button>
+          <button class="btn btn-secondary" type="button" (click)="closeDialog()">{{ 'common.cancel' | t }}</button>
+        </div>
+      </form>
+    </div>
+  </div>
+}

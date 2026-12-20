@@ -2,6 +2,7 @@ export const en = {
   // Navigation
   'nav.brand': 'Family Tree',
   'nav.tree': 'Tree',
+  'nav.diagram': 'Diagram',
   'nav.families': 'Families',
   'nav.persons': 'Persons',
   'nav.users': 'Users',
@@ -142,6 +143,8 @@ export const en = {
   'common.active': 'Active',
   'common.inactive': 'Inactive',
   'common.error': 'Something went wrong. Please try again.',
+  'common.save': 'Save',
+  'common.saving': 'Saving...',
 
   // Demo & footer
   'demo.badge': 'Demo version',
@@ -152,6 +155,19 @@ export const en = {
   'demo.forDetails': 'for details.',
   'demo.encryptionHint': 'Sensitive data is stored encrypted.',
   'footer.demoApplication': 'demo application',
+
+  // Diagram
+  'diagram.title': 'Family tree diagram',
+  'diagram.subtitle': 'Visual view of each family. Add, edit or delete people directly on the nodes.',
+  'diagram.family': 'Family',
+  'diagram.loading': 'Loading diagram...',
+  'diagram.empty': 'No persons in this family yet.',
+  'diagram.addRoot': 'Add first person',
+  'diagram.addChild': 'Add child',
+  'diagram.noFamilies': 'No families available.',
+  'personDialog.newTitle': 'New person',
+  'personDialog.childTitle': 'New child',
+  'personDialog.editTitle': 'Edit person',
 
   // Privacy
   'privacy.title': 'Privacy notes',
