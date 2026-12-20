@@ -37,21 +37,29 @@ export class AuthService {
     }
   }
 
-  async login(email: string, password: string): Promise<User> {
+  async login(email: string, password: string, captchaId: string, captchaAnswer: string): Promise<User> {
     const res = await firstValueFrom(
-      this.http.post<{ token: string; user: User }>(apiUrl('/login'), { email, password }),
+      this.http.post<{ token: string; user: User }>(apiUrl('/login'), {
+        email,
+        password,
+        captcha_id: captchaId,
+        captcha_answer: captchaAnswer,
+      }),
     );
     this.setToken(res.token);
     this.setUser(res.user);
     return res.user;
   }
 
-  async register(input: { name: string; email: string; password: string; password_confirmation: string }): Promise<User> {
-    await firstValueFrom(
-      this.http.post<User>(apiUrl('/register'), input),
-    );
-    // Registration does not return a token; log in right away.
-    return this.login(input.email, input.password);
+  async register(input: {
+    name: string;
+    email: string;
+    password: string;
+    password_confirmation: string;
+    captcha_id: string;
+    captcha_answer: string;
+  }): Promise<void> {
+    await firstValueFrom(this.http.post<User>(apiUrl('/register'), input));
   }
 
   async logout(): Promise<void> {

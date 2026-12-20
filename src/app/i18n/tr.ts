@@ -32,6 +32,7 @@ export const tr: Record<TranslationKey, string> = {
   'auth.passwordPlaceholder': 'En az 8 karakter',
   'auth.confirmPlaceholder': 'Şifrenizi tekrar girin',
   'auth.allFieldsRequired': 'Tüm alanlar zorunludur.',
+  'auth.accountCreated': 'Hesap oluşturuldu. Lütfen giriş yapın.',
   'auth.passwordMin': 'Şifre en az 8 karakter olmalıdır.',
   'auth.passwordsMismatch': 'Şifreler eşleşmiyor.',
   'auth.emailPasswordRequired': 'E-posta ve şifre zorunludur.',
@@ -197,6 +198,8 @@ export const tr: Record<TranslationKey, string> = {
 
   // Captcha
   'captcha.label': 'Güvenlik kontrolü',
+  'captcha.loading': 'Yükleniyor...',
+  'captcha.unavailable': 'Güvenlik kontrolü kullanılamıyor',
   'captcha.refresh': 'Yenile',
   'captcha.placeholder': 'Karakterleri yazın',
   'captcha.incorrect': 'Güvenlik kontrolü yanlış. Lütfen tekrar deneyin.',

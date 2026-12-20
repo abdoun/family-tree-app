@@ -6,6 +6,12 @@
       <p class="mt-1 text-sm text-stone-500">{{ 'auth.signInSubtitle' | t }}</p>
     </div>
 
+    @if (justRegistered) {
+      <p class="mb-4 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-800">
+        {{ 'auth.accountCreated' | t }}
+      </p>
+    }
+
     <form class="flex flex-col gap-4" (ngSubmit)="submit()">
       <label class="label">
         {{ 'common.email' | t }}

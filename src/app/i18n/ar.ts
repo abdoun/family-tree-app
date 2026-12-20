@@ -32,6 +32,7 @@ export const ar: Record<TranslationKey, string> = {
   'auth.passwordPlaceholder': '8 أحرف على الأقل',
   'auth.confirmPlaceholder': 'أعد إدخال كلمة المرور',
   'auth.allFieldsRequired': 'جميع الحقول مطلوبة.',
+  'auth.accountCreated': 'تم إنشاء الحساب. يرجى تسجيل الدخول.',
   'auth.passwordMin': 'يجب أن تكون كلمة المرور 8 أحرف على الأقل.',
   'auth.passwordsMismatch': 'كلمتا المرور غير متطابقتين.',
   'auth.emailPasswordRequired': 'البريد الإلكتروني وكلمة المرور مطلوبان.',
@@ -197,6 +198,8 @@ export const ar: Record<TranslationKey, string> = {
 
   // Captcha
   'captcha.label': 'التحقق الأمني',
+  'captcha.loading': 'جارٍ التحميل...',
+  'captcha.unavailable': 'التحقق الأمني غير متاح',
   'captcha.refresh': 'تحديث',
   'captcha.placeholder': 'اكتب الأحرف',
   'captcha.incorrect': 'فشل التحقق الأمني. يرجى المحاولة مرة أخرى.',

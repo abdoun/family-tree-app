@@ -30,6 +30,7 @@ export const en = {
   'auth.passwordPlaceholder': 'At least 8 characters',
   'auth.confirmPlaceholder': 'Repeat your password',
   'auth.allFieldsRequired': 'All fields are required.',
+  'auth.accountCreated': 'Account created. Please sign in.',
   'auth.passwordMin': 'Password must be at least 8 characters.',
   'auth.passwordsMismatch': 'Passwords do not match.',
   'auth.emailPasswordRequired': 'Email and password are required.',
@@ -195,6 +196,8 @@ export const en = {
 
   // Captcha
   'captcha.label': 'Security check',
+  'captcha.loading': 'Loading...',
+  'captcha.unavailable': 'Security check unavailable',
   'captcha.refresh': 'Refresh',
   'captcha.placeholder': 'Type the characters',
   'captcha.incorrect': 'Incorrect security check. Please try again.',

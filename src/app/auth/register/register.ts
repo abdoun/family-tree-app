@@ -19,6 +19,7 @@ export class Register {
   private router = inject(Router);
   private i18n = inject(I18n);
   private captcha = viewChild(Captcha);
+
   name = '';
   email = '';
   password = '';
@@ -41,9 +42,8 @@ export class Register {
       return;
     }
     const captcha = this.captcha();
-    if (!captcha || !captcha.isSolved()) {
+    if (!captcha || !captcha.challengeId || !captcha.answer.trim()) {
       this.error = this.i18n.t('captcha.incorrect');
-      captcha?.refresh();
       return;
     }
     this.loading = true;
@@ -53,8 +53,10 @@ export class Register {
         email: this.email,
         password: this.password,
         password_confirmation: this.password_confirmation,
+        captcha_id: captcha.challengeId,
+        captcha_answer: captcha.answer,
       });
-      await this.router.navigate(['/tree']);
+      await this.router.navigate(['/login'], { queryParams: { registered: '1' } });
     } catch (err: unknown) {
       this.error = extractApiError(err, this.i18n.t('common.error'));
       this.captcha()?.refresh();

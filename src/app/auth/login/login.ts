@@ -1,5 +1,5 @@
 import { Component, inject, viewChild } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../auth.service';
 import { extractApiError } from '../../error';
@@ -17,8 +17,11 @@ import { Captcha } from '../../shared/captcha';
 export class Login {
   private auth = inject(AuthService);
   private router = inject(Router);
+  private route = inject(ActivatedRoute);
   private i18n = inject(I18n);
   private captcha = viewChild(Captcha);
+
+  protected readonly justRegistered = this.route.snapshot.queryParamMap.get('registered') === '1';
   email = '';
   password = '';
   error: string | null = null;
@@ -31,14 +34,13 @@ export class Login {
       return;
     }
     const captcha = this.captcha();
-    if (!captcha || !captcha.isSolved()) {
+    if (!captcha || !captcha.challengeId || !captcha.answer.trim()) {
       this.error = this.i18n.t('captcha.incorrect');
-      captcha?.refresh();
       return;
     }
     this.loading = true;
     try {
-      await this.auth.login(this.email, this.password);
+      await this.auth.login(this.email, this.password, captcha.challengeId, captcha.answer);
       await this.router.navigate(['/tree']);
     } catch (err: unknown) {
       this.error = extractApiError(err, this.i18n.t('common.error'));

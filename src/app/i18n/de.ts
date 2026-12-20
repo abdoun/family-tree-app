@@ -32,6 +32,7 @@ export const de: Record<TranslationKey, string> = {
   'auth.passwordPlaceholder': 'Mindestens 8 Zeichen',
   'auth.confirmPlaceholder': 'Passwort wiederholen',
   'auth.allFieldsRequired': 'Alle Felder sind erforderlich.',
+  'auth.accountCreated': 'Konto erstellt. Bitte melden Sie sich an.',
   'auth.passwordMin': 'Das Passwort muss mindestens 8 Zeichen lang sein.',
   'auth.passwordsMismatch': 'Die Passwörter stimmen nicht überein.',
   'auth.emailPasswordRequired': 'E-Mail und Passwort sind erforderlich.',
@@ -197,6 +198,8 @@ export const de: Record<TranslationKey, string> = {
 
   // Captcha
   'captcha.label': 'Sicherheitsprüfung',
+  'captcha.loading': 'Wird geladen...',
+  'captcha.unavailable': 'Sicherheitsprüfung nicht verfügbar',
   'captcha.refresh': 'Aktualisieren',
   'captcha.placeholder': 'Zeichen eingeben',
   'captcha.incorrect': 'Sicherheitsprüfung fehlgeschlagen. Bitte versuchen Sie es erneut.',
