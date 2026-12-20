@@ -1,0 +1,52 @@
+<div class="mx-auto flex w-full max-w-2xl flex-col gap-6">
+  <div class="card p-6">
+    <h1 class="page-title">{{ 'account.title' | t }}</h1>
+    <p class="page-subtitle">{{ 'account.subtitle' | t }}</p>
+
+    @if (user) {
+      <dl class="mt-4 grid gap-4 text-sm sm:grid-cols-2">
+        <div>
+          <dt class="text-stone-500">{{ 'common.name' | t }}</dt>
+          <dd class="mt-0.5 font-medium text-stone-900">{{ user.name }}</dd>
+        </div>
+        <div>
+          <dt class="text-stone-500">{{ 'common.email' | t }}</dt>
+          <dd class="mt-0.5 font-medium text-stone-900">{{ user.email }}</dd>
+        </div>
+        <div>
+          <dt class="text-stone-500">{{ 'users.colRole' | t }}</dt>
+          <dd class="mt-0.5"><span [class]="roleBadge(user.role)">{{ user.role }}</span></dd>
+        </div>
+        <div>
+          <dt class="text-stone-500">{{ 'families.colFamily' | t }}</dt>
+          <dd class="mt-0.5 font-medium text-stone-900">{{ familyLabel() }}</dd>
+        </div>
+      </dl>
+    }
+  </div>
+
+  <div class="card border-red-200 p-6">
+    <h2 class="font-display text-lg font-semibold text-red-800">{{ 'account.dangerTitle' | t }}</h2>
+    <p class="mt-1 text-sm text-stone-600">{{ 'account.deleteBody' | t }}</p>
+
+    <form class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end" (ngSubmit)="deleteAccount()">
+      <label class="label flex-1">
+        {{ 'common.password' | t }}
+        <input
+          class="input"
+          type="password"
+          name="password"
+          [(ngModel)]="password"
+          autocomplete="current-password"
+        />
+      </label>
+      <button class="btn btn-danger" type="submit" [disabled]="deleting">
+        {{ (deleting ? 'account.deleting' : 'account.deleteButton') | t }}
+      </button>
+    </form>
+
+    @if (error) {
+      <p class="alert-error mt-3">{{ error }}</p>
+    }
+  </div>
+</div>

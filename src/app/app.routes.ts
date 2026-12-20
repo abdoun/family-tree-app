@@ -5,6 +5,7 @@ import { Login } from './auth/login/login';
 import { Register } from './auth/register/register';
 import { Tree } from './browse/tree/tree';
 import { Diagram } from './diagram/diagram';
+import { Account } from './account/account';
 import { Families } from './families/families';
 import { FamilyForm } from './families/family-form/family-form';
 import { Persons } from './persons/persons';
@@ -20,6 +21,7 @@ export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'tree' },
   { path: 'tree', component: Tree, canActivate: [AuthGuard] },
   { path: 'diagram', component: Diagram, canActivate: [AuthGuard] },
+  { path: 'account', component: Account, canActivate: [AuthGuard] },
   { path: 'families', component: Families, canActivate: [AuthGuard] },
   { path: 'families/new', component: FamilyForm, canActivate: [AuthGuard, RoleGuard], data: { roles: ['super'] } },
   { path: 'families/:id/edit', component: FamilyForm, canActivate: [AuthGuard, RoleGuard], data: { roles: ['super'] } },

@@ -23,8 +23,9 @@ export class ApiService {
     return firstValueFrom(this.http.patch<T>(apiUrl(path), body));
   }
 
-  delete(path: string): Promise<unknown> {
-    return firstValueFrom(this.http.delete(apiUrl(path)));
+  delete(path: string, body?: unknown): Promise<unknown> {
+    const options = body === undefined ? undefined : { body };
+    return firstValueFrom(this.http.delete(apiUrl(path), options));
   }
 
   /** Fetches a list endpoint (resource collection or paginated envelope). */

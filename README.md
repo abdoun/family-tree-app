@@ -135,6 +135,7 @@ If you set `API_BASE_URL` to an absolute URL on another origin, also allow the a
 - Sensitive fields (person names, dates, spouse names, notes, user names and emails) are **stored encrypted** at rest. The encryption is reversible: the API decrypts them only for authorized responses, so the stored data is protected while it sits in the database. Encryption does not replace HTTPS for data in transit.
 - The login token (JWT) is kept in `localStorage` as strictly necessary storage (§ 25(2) TDDDG).
 - The **language preference is only persisted after consent** via the in-app banner; declining keeps it in memory for the visit and stores nothing (§ 25(1) TDDDG). The consent decision itself is remembered so the banner does not reappear.
+- Accounts can be deleted in-app under **Account**: the account record is removed, records you created are unlinked and browser storage is cleared (super admins must delete the families they own first).
 - The demo database can be reset or discarded at any time.
 - No analytics or third-party trackers are included.
 

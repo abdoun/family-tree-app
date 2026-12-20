@@ -8,6 +8,7 @@ export const tr: Record<TranslationKey, string> = {
   'nav.families': 'Aileler',
   'nav.persons': 'Kişiler',
   'nav.users': 'Kullanıcılar',
+  'nav.account': 'Hesap',
   'nav.logout': 'Çıkış yap',
   'nav.login': 'Giriş yap',
   'nav.register': 'Hesap oluştur',
@@ -174,6 +175,16 @@ export const tr: Record<TranslationKey, string> = {
   'personDialog.childTitle': 'Yeni çocuk',
   'personDialog.editTitle': 'Kişiyi düzenle',
 
+  // Account
+  'account.title': 'Hesabım',
+  'account.subtitle': 'Profiliniz ve hesap seçenekleriniz.',
+  'account.dangerTitle': 'Tehlikeli bölge',
+  'account.deleteBody': 'Hesabınızı silmek kalıcıdır. Hesap kaydınız kaldırılır ve oluşturduğunuz kayıtlarla bağlantınız kesilir. Süper yönetici olarak sahip olduğunuz aileler önce silinmelidir.',
+  'account.deleteButton': 'Hesabımı sil',
+  'account.deleting': 'Siliniyor...',
+  'account.deleteConfirm': 'Hesabınız kalıcı olarak silinsin mi?',
+  'account.passwordRequired': 'Onaylamak için şifrenizi girin.',
+
   // Privacy
   'privacy.title': 'Gizlilik notları',
   'privacy.intro': 'Family Tree App bir demo uygulamasıdır. Bu politika, hangi verilerin neden işlendiğini ve GDPR (DSGVO) kapsamındaki haklarınızı açıklar.',
@@ -189,6 +200,8 @@ export const tr: Record<TranslationKey, string> = {
   'privacy.encryptionBody': 'Hassas alanlar (adlar, tarihler, eş adları, notlar, kullanıcı adları ve e-postaları) veritabanında şifrelenmiş olarak saklanır. Şifreleme geri döndürülebilir: API bunları yalnızca yetkili yanıtlar için çözer; böylece saklanan veriler korunur. Şifreleme, aktarım sırasındaki veriler için HTTPS yerine geçmez.',
   'privacy.retentionTitle': 'Saklama süresi ve silme',
   'privacy.retentionBody': 'Demo veritabanı her an sıfırlanabilir veya silinebilir. Tarayıcı verilerini dilediğiniz zaman tarayıcı ayarlarınızdan temizleyebilirsiniz.',
+  'privacy.deletionTitle': 'Hesap silme',
+  'privacy.deletionBody': 'Hesabınızı Hesap sayfasından silebilirsiniz. Bu işlem hesap kaydınızı kaldırır, oluşturduğunuz kayıtlarla bağlantınızı keser ve tarayıcı depolamanızı temizler. Süper yöneticiler önce sahip oldukları aileleri silmelidir. Silinen hesabın belirteçleri artık kimlik doğrulaması yapamaz.',
   'privacy.rightsTitle': 'Haklarınız',
   'privacy.rightsBody': 'Bilgi alma, düzeltme, silme, işlemeyi kısıtlama, veri taşınabilirliği ve itiraz haklarına (GDPR Madde 15–21) ve bir veri koruma denetim makamına şikâyet etme hakkına sahipsiniz.',
   'privacy.trackingTitle': 'İzleme yok',

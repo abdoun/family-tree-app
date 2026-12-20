@@ -6,6 +6,7 @@ export const en = {
   'nav.families': 'Families',
   'nav.persons': 'Persons',
   'nav.users': 'Users',
+  'nav.account': 'Account',
   'nav.logout': 'Logout',
   'nav.login': 'Login',
   'nav.register': 'Create account',
@@ -172,6 +173,16 @@ export const en = {
   'personDialog.childTitle': 'New child',
   'personDialog.editTitle': 'Edit person',
 
+  // Account
+  'account.title': 'My account',
+  'account.subtitle': 'Your profile and account options.',
+  'account.dangerTitle': 'Danger zone',
+  'account.deleteBody': 'Deleting your account is permanent. Your account record is removed and records you created are unlinked. Families you own as a super admin must be deleted first.',
+  'account.deleteButton': 'Delete my account',
+  'account.deleting': 'Deleting...',
+  'account.deleteConfirm': 'Delete your account permanently?',
+  'account.passwordRequired': 'Enter your password to confirm.',
+
   // Privacy
   'privacy.title': 'Privacy notes',
   'privacy.intro': 'Family Tree App is a demo application. This policy explains which data is processed, why, and which rights you have under the GDPR (DSGVO).',
@@ -187,6 +198,8 @@ export const en = {
   'privacy.encryptionBody': 'Sensitive fields (names, dates, spouse names, notes, user names and emails) are stored encrypted in the database. The encryption is reversible: the API decrypts them only for authorized responses, so stored data is protected at rest. Encryption does not replace HTTPS for data in transit.',
   'privacy.retentionTitle': 'Retention and deletion',
   'privacy.retentionBody': 'The demo database may be reset or deleted at any time. You can clear browser storage at any time through your browser settings.',
+  'privacy.deletionTitle': 'Account deletion',
+  'privacy.deletionBody': 'You can delete your account under Account. This removes your account record, unlinks you from records you created and clears your browser storage. Super admins must delete the families they own first. Tokens of a deleted account can no longer authenticate.',
   'privacy.rightsTitle': 'Your rights',
   'privacy.rightsBody': 'You have the right to access, rectification, erasure, restriction of processing, data portability and objection (Art. 15–21 GDPR), and the right to lodge a complaint with a data protection supervisory authority.',
   'privacy.trackingTitle': 'No tracking',

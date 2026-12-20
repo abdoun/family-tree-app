@@ -8,6 +8,7 @@ export const ar: Record<TranslationKey, string> = {
   'nav.families': 'العائلات',
   'nav.persons': 'الأشخاص',
   'nav.users': 'المستخدمون',
+  'nav.account': 'الحساب',
   'nav.logout': 'تسجيل الخروج',
   'nav.login': 'تسجيل الدخول',
   'nav.register': 'إنشاء حساب',
@@ -174,6 +175,16 @@ export const ar: Record<TranslationKey, string> = {
   'personDialog.childTitle': 'طفل جديد',
   'personDialog.editTitle': 'تعديل الشخص',
 
+  // Account
+  'account.title': 'حسابي',
+  'account.subtitle': 'ملفك الشخصي وخيارات الحساب.',
+  'account.dangerTitle': 'منطقة الخطر',
+  'account.deleteBody': 'حذف حسابك نهائي. تُزال سجلات حسابك وتُفصل السجلات التي أنشأتها. يجب حذف العائلات التي تملكها كمشرف أعلى أولًا.',
+  'account.deleteButton': 'حذف حسابي',
+  'account.deleting': 'جارٍ الحذف...',
+  'account.deleteConfirm': 'حذف حسابك نهائيًا؟',
+  'account.passwordRequired': 'أدخل كلمة المرور للتأكيد.',
+
   // Privacy
   'privacy.title': 'ملاحظات الخصوصية',
   'privacy.intro': 'تطبيق شجرة العائلة تطبيق تجريبي. توضح هذه السياسة البيانات التي تُعالَج وأسبابها والحقوق الممنوحة لك بموجب اللائحة العامة لحماية البيانات (GDPR/DSGVO).',
@@ -189,6 +200,8 @@ export const ar: Record<TranslationKey, string> = {
   'privacy.encryptionBody': 'تُخزَّن الحقول الحساسة (الأسماء والتواريخ وأسماء الأزواج والملاحظات وأسماء المستخدمين وبريدهم الإلكتروني) مشفّرة في قاعدة البيانات. التشفير قابل للعكس: لا يفكّه الـ API إلا للردود المصرّح بها، لذا تكون البيانات المخزنة محمية أثناء التخزين. لا يغني التشفير عن HTTPS للبيانات أثناء النقل.',
   'privacy.retentionTitle': 'مدة الاحتفاظ والحذف',
   'privacy.retentionBody': 'قد تُعاد قاعدة بيانات النسخة التجريبية أو تُحذف في أي وقت. يمكنك حذف بيانات المتصفح في أي وقت من إعدادات متصفحك.',
+  'privacy.deletionTitle': 'حذف الحساب',
+  'privacy.deletionBody': 'يمكنك حذف حسابك من صفحة الحساب. يزيل ذلك سجل حسابك ويفصلك عن السجلات التي أنشأتها ويمسح تخزين متصفحك. يجب على المشرفين العليا حذف العائلات التي يملكونها أولًا. لا يمكن لرموز الحساب المحذوف المصادقة بعد ذلك.',
   'privacy.rightsTitle': 'حقوقك',
   'privacy.rightsBody': 'لديك الحق في الوصول والتصحيح والحذف وتقييد المعالجة ونقل البيانات والاعتراض (المواد 15–21 من GDPR)، وحق تقديم شكوى إلى سلطة إشراف لحماية البيانات.',
   'privacy.trackingTitle': 'لا تتبّع',
