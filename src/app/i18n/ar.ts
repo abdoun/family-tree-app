@@ -195,6 +195,12 @@ export const ar: Record<TranslationKey, string> = {
   'privacy.demoTitle': 'استخدم بيانات خيالية فقط',
   'privacy.demoBody': 'لا تُدخل بيانات شخصية أو حقيقية. استخدم قيمًا تجريبية خيالية فقط. قد تُعاد قاعدة بيانات النسخة التجريبية أو تُحذف في أي وقت.',
 
+  // Captcha
+  'captcha.label': 'التحقق الأمني',
+  'captcha.refresh': 'تحديث',
+  'captcha.placeholder': 'اكتب الأحرف',
+  'captcha.incorrect': 'فشل التحقق الأمني. يرجى المحاولة مرة أخرى.',
+
   // Consent banner
   'consent.text': 'نود حفظ اختيارك للغة في هذا المتصفح. لن يُحفظ إلا بموافقتك.',
   'consent.accept': 'موافقة',

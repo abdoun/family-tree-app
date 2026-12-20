@@ -195,6 +195,12 @@ export const tr: Record<TranslationKey, string> = {
   'privacy.demoTitle': 'Yalnızca kurgusal veri kullanın',
   'privacy.demoBody': 'Kişisel veya gerçek veri girmeyin. Yalnızca kurgusal test değerleri kullanın. Demo veritabanı her an sıfırlanabilir veya silinebilir.',
 
+  // Captcha
+  'captcha.label': 'Güvenlik kontrolü',
+  'captcha.refresh': 'Yenile',
+  'captcha.placeholder': 'Karakterleri yazın',
+  'captcha.incorrect': 'Güvenlik kontrolü yanlış. Lütfen tekrar deneyin.',
+
   // Consent banner
   'consent.text': 'Dil seçiminizi bu tarayıcıda saklamak istiyoruz. Yalnızca onay verirseniz saklanır.',
   'consent.accept': 'İzin ver',

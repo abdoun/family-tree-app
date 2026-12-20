@@ -195,6 +195,12 @@ export const de: Record<TranslationKey, string> = {
   'privacy.demoTitle': 'Nur fiktive Daten verwenden',
   'privacy.demoBody': 'Geben Sie keine persönlichen oder echten Daten ein. Verwenden Sie nur fiktive Testwerte. Die Demo-Datenbank kann jederzeit zurückgesetzt oder verworfen werden.',
 
+  // Captcha
+  'captcha.label': 'Sicherheitsprüfung',
+  'captcha.refresh': 'Aktualisieren',
+  'captcha.placeholder': 'Zeichen eingeben',
+  'captcha.incorrect': 'Sicherheitsprüfung fehlgeschlagen. Bitte versuchen Sie es erneut.',
+
   // Consent banner
   'consent.text': 'Wir möchten Ihre Sprachauswahl in diesem Browser speichern. Sie wird nur mit Ihrer Zustimmung gespeichert.',
   'consent.accept': 'Zustimmen',

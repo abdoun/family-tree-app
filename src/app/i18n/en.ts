@@ -193,6 +193,12 @@ export const en = {
   'privacy.demoTitle': 'Use fictional data only',
   'privacy.demoBody': 'Do not enter personal or real data. Use fictional test values only. The demo database may be reset or discarded at any time.',
 
+  // Captcha
+  'captcha.label': 'Security check',
+  'captcha.refresh': 'Refresh',
+  'captcha.placeholder': 'Type the characters',
+  'captcha.incorrect': 'Incorrect security check. Please try again.',
+
   // Consent banner
   'consent.text': 'We would like to save your language choice in this browser. It is only stored if you agree.',
   'consent.accept': 'Allow',
