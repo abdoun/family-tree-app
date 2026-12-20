@@ -1,0 +1,13 @@
+services:
+  frontend:
+    build: .
+    image: family-tree-app:latest
+    container_name: family-tree-app
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_PORT:-8081}:80"
+    environment:
+      API_UPSTREAM: ${API_UPSTREAM:-host.docker.internal:8080}
+      API_BASE_URL: ${API_BASE_URL:-/api/v1}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

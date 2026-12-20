@@ -3,6 +3,7 @@ import { en } from './en';
 import { ar } from './ar';
 import { tr } from './tr';
 import { de } from './de';
+import { CONSENT_KEY, LANG_KEY } from '../config';
 
 export type Lang = 'en' | 'ar' | 'tr' | 'de';
 
@@ -12,8 +13,6 @@ export const LANGUAGES: ReadonlyArray<{ code: Lang; label: string }> = [
   { code: 'tr', label: 'Türkçe' },
   { code: 'de', label: 'Deutsch' },
 ];
-
-const LANG_KEY = 'family-tree-app-lang';
 
 const DICTS: Record<Lang, Record<string, string>> = { en, ar, tr, de };
 
@@ -27,8 +26,15 @@ export class I18n {
 
   setLang(lang: Lang): void {
     this.lang.set(lang);
-    localStorage.setItem(LANG_KEY, lang);
+    this.persist();
     applyDocument(lang);
+  }
+
+  /** Stores the current language, but only once storage consent was given. */
+  persist(): void {
+    if (localStorage.getItem(CONSENT_KEY) === 'accepted') {
+      localStorage.setItem(LANG_KEY, this.lang());
+    }
   }
 
   t(key: string, params?: Record<string, string | number>): string {
@@ -44,7 +50,8 @@ export class I18n {
 }
 
 function readInitialLang(): Lang {
-  const stored = localStorage.getItem(LANG_KEY);
+  // The saved language is only read back if the user consented to storage.
+  const stored = localStorage.getItem(CONSENT_KEY) === 'accepted' ? localStorage.getItem(LANG_KEY) : null;
   if (stored === 'en' || stored === 'ar' || stored === 'tr' || stored === 'de') {
     return stored;
   }

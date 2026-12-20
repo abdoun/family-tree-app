@@ -41,13 +41,13 @@ Open `http://localhost:4200/`.
 
 ## API configuration
 
-The API base URL is defined in [`src/app/config.ts`](src/app/config.ts):
+The API base URL is resolved at runtime (no rebuild needed) from `public/config.js`:
 
-```ts
-export const API_BASE_URL = 'http://localhost:8080/api/v1';
+```js
+window.__APP_CONFIG__ = { apiBaseUrl: 'http://localhost:8080/api/v1' };
 ```
 
-Change it there if your API runs elsewhere. The API allows the Angular dev server origin through CORS (`CORS_ALLOWED_ORIGINS` on the API side, `http://localhost:4200` by default).
+If nothing is set it defaults to `http://localhost:8080/api/v1`. The Docker image regenerates this file at startup from the `API_BASE_URL` environment variable. The API allows the Angular dev server origin through CORS (`CORS_ALLOWED_ORIGINS` on the API side, `http://localhost:4200` by default).
 
 ## Test accounts
 
@@ -99,14 +99,43 @@ src/app/
 | `npm test`      | Run unit tests (no specs yet)       |
 | `npm run ng`    | Angular CLI passthrough            |
 
+## Docker
+
+Build and run the app with nginx serving the production bundle:
+
+```bash
+docker compose up -d --build
+```
+
+Open `http://localhost:8081` (or your `FRONTEND_PORT`).
+
+Configuration via environment variables (see `.env.example`, copy it to `.env` to override):
+
+| Variable        | Default                        | Description                                                                 |
+| --------------- | ------------------------------ | --------------------------------------------------------------------------- |
+| `FRONTEND_PORT` | `8081`                         | Port the app is published on                                                |
+| `API_UPSTREAM`  | `host.docker.internal:8080`     | Where nginx proxies `/api/` (the family-tree API)                            |
+| `API_BASE_URL`  | `/api/v1`                      | API base URL used by the browser; same origin through the proxy, so no CORS  |
+
+Without compose:
+
+```bash
+docker build -t family-tree-app .
+docker run -d --name family-tree-app -p 8081:80 \
+  --add-host host.docker.internal:host-gateway family-tree-app
+```
+
+If you set `API_BASE_URL` to an absolute URL on another origin, also allow the app's origin in the API's `CORS_ALLOWED_ORIGINS`.
+
 ## Privacy notes
 
-> Also available in-app at `/privacy` (linked from the demo hint).
+> Also available in-app at `/privacy` (linked from the demo hint and footer). It covers the controller, processed data, legal bases (GDPR/DSGVO), browser storage (§ 25 TDDDG), encryption, retention, your rights and the lack of tracking.
 
 - This is a **demo application**. Only enter fictional data (fake names, dates and notes).
 - Sensitive fields (person names, dates, spouse names, notes, user names and emails) are **stored encrypted** at rest. The encryption is reversible: the API decrypts them only for authorized responses, so the stored data is protected while it sits in the database. Encryption does not replace HTTPS for data in transit.
+- The login token (JWT) is kept in `localStorage` as strictly necessary storage (§ 25(2) TDDDG).
+- The **language preference is only persisted after consent** via the in-app banner; declining keeps it in memory for the visit and stores nothing (§ 25(1) TDDDG). The consent decision itself is remembered so the banner does not reappear.
 - The demo database can be reset or discarded at any time.
-- The JWT is kept in the browser's `localStorage`. To sign out on a shared machine, use **Logout**; clearing site data also removes the token and the saved language choice.
 - No analytics or third-party trackers are included.
 
 ## License

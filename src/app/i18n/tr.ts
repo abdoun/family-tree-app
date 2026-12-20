@@ -157,6 +157,8 @@ export const tr: Record<TranslationKey, string> = {
   'demo.forDetails': 'bakın.',
   'demo.encryptionHint': 'Hassas veriler şifrelenmiş olarak saklanır.',
   'footer.demoApplication': 'demo uygulaması',
+  'footer.privacy': 'Gizlilik',
+  'footer.imprint': 'Künye',
 
   // Diagram
   'diagram.title': 'Aile ağacı şeması',
@@ -173,13 +175,28 @@ export const tr: Record<TranslationKey, string> = {
 
   // Privacy
   'privacy.title': 'Gizlilik notları',
-  'privacy.intro': 'Family Tree App bir demo uygulamasıdır. Bu notlar, demonun verilerinizi nasıl işlediğini özetler.',
-  'privacy.demoTitle': 'Yalnızca kurgusal veri kullanın',
-  'privacy.demoBody': 'Kişisel veya gerçek veri girmeyin. Yalnızca kurgusal test değerleri kullanın. Demo veritabanı her an sıfırlanabilir veya silinebilir.',
+  'privacy.intro': 'Family Tree App bir demo uygulamasıdır. Bu politika, hangi verilerin neden işlendiğini ve GDPR (DSGVO) kapsamındaki haklarınızı açıklar.',
+  'privacy.controllerTitle': 'Veri sorumlusu',
+  'privacy.controllerBody': 'Veri işlemeden sorumlu kişi Abdullah Alaswad\'dır. İletişim bilgileri ve tam künye abdullah-alaswad.link/impressum adresinde bulunur.',
+  'privacy.dataTitle': 'Hangi veriler işlenir',
+  'privacy.dataBody': 'Hesap verileri (ad, e-posta adresi, hash olarak saklanan parola), girdiğiniz aile ve kişi kayıtları ile sunucunun API istekleri ve güvenlik günlükleri için işlediği IP adresi ve zaman damgaları gibi teknik veriler.',
+  'privacy.legalTitle': 'Hukuki dayanaklar',
+  'privacy.legalBody': 'Uygulamanın ve hesabınızın sunulması için GDPR Madde 6(1)(b), güvenli işletim için Madde 6(1)(f) ve tarayıcınızda isteğe bağlı saklama için banner üzerinden verdiğiniz onayla Madde 6(1)(a).',
+  'privacy.storageTitle': 'Tarayıcınızda saklama',
+  'privacy.storageBody': 'Oturum için kesinlikle gerekli olduğundan giriş belirteci (JWT) localStorage alanında saklanır ve TDDDG § 25(2) uyarınca onaydan muaftır. Dil tercihiniz yalnızca onay bannerında izin verdikten sonra saklanır (TDDDG § 25(1)); bannerın tekrar görünmemesi için onay kararınızın kendisi de saklanır. Onay olmadan bu veriler yalnızca mevcut ziyaret için bellekte kalır.',
   'privacy.encryptionTitle': 'Şifrelenmiş depolama',
   'privacy.encryptionBody': 'Hassas alanlar (adlar, tarihler, eş adları, notlar, kullanıcı adları ve e-postaları) veritabanında şifrelenmiş olarak saklanır. Şifreleme geri döndürülebilir: API bunları yalnızca yetkili yanıtlar için çözer; böylece saklanan veriler korunur. Şifreleme, aktarım sırasındaki veriler için HTTPS yerine geçmez.',
-  'privacy.authTitle': 'Kimlik doğrulama',
-  'privacy.authBody': 'Oturum belirteci (JWT) tarayıcının localStorage alanında tutulur. Ortak kullanılan makinelerde işiniz bitince Çıkış yap kullanın; site verilerini temizlemek belirteci ve kayıtlı dili de siler.',
+  'privacy.retentionTitle': 'Saklama süresi ve silme',
+  'privacy.retentionBody': 'Demo veritabanı her an sıfırlanabilir veya silinebilir. Tarayıcı verilerini dilediğiniz zaman tarayıcı ayarlarınızdan temizleyebilirsiniz.',
+  'privacy.rightsTitle': 'Haklarınız',
+  'privacy.rightsBody': 'Bilgi alma, düzeltme, silme, işlemeyi kısıtlama, veri taşınabilirliği ve itiraz haklarına (GDPR Madde 15–21) ve bir veri koruma denetim makamına şikâyet etme hakkına sahipsiniz.',
   'privacy.trackingTitle': 'İzleme yok',
   'privacy.trackingBody': 'Analiz veya üçüncü taraf izleyici içermez.',
+  'privacy.demoTitle': 'Yalnızca kurgusal veri kullanın',
+  'privacy.demoBody': 'Kişisel veya gerçek veri girmeyin. Yalnızca kurgusal test değerleri kullanın. Demo veritabanı her an sıfırlanabilir veya silinebilir.',
+
+  // Consent banner
+  'consent.text': 'Dil seçiminizi bu tarayıcıda saklamak istiyoruz. Yalnızca onay verirseniz saklanır.',
+  'consent.accept': 'İzin ver',
+  'consent.decline': 'Reddet',
 };

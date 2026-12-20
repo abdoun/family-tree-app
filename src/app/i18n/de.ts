@@ -157,6 +157,8 @@ export const de: Record<TranslationKey, string> = {
   'demo.forDetails': 'für Details.',
   'demo.encryptionHint': 'Sensible Daten werden verschlüsselt gespeichert.',
   'footer.demoApplication': 'Demo-Anwendung',
+  'footer.privacy': 'Datenschutz',
+  'footer.imprint': 'Impressum',
 
   // Diagram
   'diagram.title': 'Stammbaum-Diagramm',
@@ -173,13 +175,28 @@ export const de: Record<TranslationKey, string> = {
 
   // Privacy
   'privacy.title': 'Datenschutzhinweise',
-  'privacy.intro': 'Die Family Tree App ist eine Demo-Anwendung. Diese Hinweise fassen zusammen, wie die Demo mit Ihren Daten umgeht.',
-  'privacy.demoTitle': 'Nur fiktive Daten verwenden',
-  'privacy.demoBody': 'Geben Sie keine persönlichen oder echten Daten ein. Verwenden Sie nur fiktive Testwerte. Die Demo-Datenbank kann jederzeit zurückgesetzt oder verworfen werden.',
+  'privacy.intro': 'Die Family Tree App ist eine Demo-Anwendung. Diese Hinweise erläutern, welche Daten verarbeitet werden, warum, und welche Rechte Ihnen nach der DSGVO zustehen.',
+  'privacy.controllerTitle': 'Verantwortlicher',
+  'privacy.controllerBody': 'Verantwortlich für die Datenverarbeitung ist Abdullah Alaswad. Kontaktdaten und das vollständige Impressum finden Sie unter abdullah-alaswad.link/impressum.',
+  'privacy.dataTitle': 'Welche Daten verarbeitet werden',
+  'privacy.dataBody': 'Kontodaten (Name, E-Mail-Adresse, Passwort als Hash gespeichert), die von Ihnen eingegebenen Familien- und Personendatensätze sowie technische Daten wie IP-Adresse und Zeitstempel, die der Server für API-Anfragen und Sicherheitsprotokolle verarbeitet.',
+  'privacy.legalTitle': 'Rechtsgrundlagen',
+  'privacy.legalBody': 'Art. 6 Abs. 1 lit. b DSGVO für die Bereitstellung der App und Ihres Kontos, Art. 6 Abs. 1 lit. f DSGVO für den sicheren Betrieb und Art. 6 Abs. 1 lit. a DSGVO für die optionale Speicherung in Ihrem Browser, in die Sie über das Banner einwilligen.',
+  'privacy.storageTitle': 'Speicherung in Ihrem Browser',
+  'privacy.storageBody': 'Das Login-Token (JWT) wird als unbedingt erforderliche Speicherung für die Sitzung im localStorage abgelegt und ist nach § 25 Abs. 2 TDDDG einwilligungsfrei. Ihre Sprachauswahl wird erst gespeichert, nachdem Sie im Einwilligungsbanner zugestimmt haben (§ 25 Abs. 1 TDDDG); Ihre Einwilligungsentscheidung selbst wird gespeichert, damit das Banner nicht erneut erscheint. Ohne Einwilligung bleiben diese Daten nur im Arbeitsspeicher für den aktuellen Besuch.',
   'privacy.encryptionTitle': 'Verschlüsselte Speicherung',
   'privacy.encryptionBody': 'Sensible Felder (Namen, Daten, Namen von Ehepartnern, Notizen, Benutzernamen und E-Mail-Adressen) werden verschlüsselt in der Datenbank gespeichert. Die Verschlüsselung ist umkehrbar: Die API entschlüsselt sie nur für autorisierte Antworten, sodass die gespeicherten Daten geschützt sind. Verschlüsselung ersetzt kein HTTPS für Daten während der Übertragung.',
-  'privacy.authTitle': 'Authentifizierung',
-  'privacy.authBody': 'Das Sitzungs-Token (JWT) liegt im localStorage des Browsers. Verwenden Sie auf gemeinsam genutzten Geräten am Ende „Abmelden“; das Löschen der Website-Daten entfernt auch Token und gespeicherte Sprache.',
+  'privacy.retentionTitle': 'Speicherdauer und Löschung',
+  'privacy.retentionBody': 'Die Demo-Datenbank kann jederzeit zurückgesetzt oder gelöscht werden. Browser-Speicher können Sie jederzeit über Ihre Browsereinstellungen löschen.',
+  'privacy.rightsTitle': 'Ihre Rechte',
+  'privacy.rightsBody': 'Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15–21 DSGVO) sowie das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren.',
   'privacy.trackingTitle': 'Kein Tracking',
   'privacy.trackingBody': 'Es sind keine Analyse-Tools oder Tracker von Drittanbietern enthalten.',
+  'privacy.demoTitle': 'Nur fiktive Daten verwenden',
+  'privacy.demoBody': 'Geben Sie keine persönlichen oder echten Daten ein. Verwenden Sie nur fiktive Testwerte. Die Demo-Datenbank kann jederzeit zurückgesetzt oder verworfen werden.',
+
+  // Consent banner
+  'consent.text': 'Wir möchten Ihre Sprachauswahl in diesem Browser speichern. Sie wird nur mit Ihrer Zustimmung gespeichert.',
+  'consent.accept': 'Zustimmen',
+  'consent.decline': 'Ablehnen',
 };

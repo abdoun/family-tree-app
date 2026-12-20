@@ -2,10 +2,11 @@ import { Component } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
 import { Nav } from './nav/nav';
 import { Footer } from './shared/footer';
+import { ConsentBanner } from './consent/consent-banner';
 import { TranslatePipe } from './i18n/translate.pipe';
 
 @Component({
-  imports: [RouterOutlet, RouterLink, Nav, Footer, TranslatePipe],
+  imports: [RouterOutlet, RouterLink, Nav, Footer, ConsentBanner, TranslatePipe],
   selector: 'app-root',
   templateUrl: './app.html',
   styleUrl: './app.css',

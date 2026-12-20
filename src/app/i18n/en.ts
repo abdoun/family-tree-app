@@ -155,6 +155,8 @@ export const en = {
   'demo.forDetails': 'for details.',
   'demo.encryptionHint': 'Sensitive data is stored encrypted.',
   'footer.demoApplication': 'demo application',
+  'footer.privacy': 'Privacy',
+  'footer.imprint': 'Imprint',
 
   // Diagram
   'diagram.title': 'Family tree diagram',
@@ -171,15 +173,30 @@ export const en = {
 
   // Privacy
   'privacy.title': 'Privacy notes',
-  'privacy.intro': 'Family Tree App is a demo application. These notes summarize how the demo handles your data.',
-  'privacy.demoTitle': 'Use fictional data only',
-  'privacy.demoBody': 'Do not enter personal or real data. Use fictional test values only. The demo database may be reset or discarded at any time.',
+  'privacy.intro': 'Family Tree App is a demo application. This policy explains which data is processed, why, and which rights you have under the GDPR (DSGVO).',
+  'privacy.controllerTitle': 'Controller',
+  'privacy.controllerBody': 'The controller responsible for data processing is Abdullah Alaswad. Contact details and the full imprint are available at abdullah-alaswad.link/impressum.',
+  'privacy.dataTitle': 'What data is processed',
+  'privacy.dataBody': 'Account data (name, email address, password stored as a hash), the family and person records you enter, and technical data such as IP address and timestamps processed by the server for API requests and security logs.',
+  'privacy.legalTitle': 'Legal bases',
+  'privacy.legalBody': 'Art. 6(1)(b) GDPR for providing the app and your account, Art. 6(1)(f) GDPR for secure operation, and Art. 6(1)(a) GDPR for optional storage in your browser that you consent to via the banner.',
+  'privacy.storageTitle': 'Storage in your browser',
+  'privacy.storageBody': 'The login token (JWT) is stored in localStorage as strictly necessary for the session and is exempt from consent under § 25(2) TDDDG. Your language preference is only stored after you agree in the consent banner (§ 25(1) TDDDG); your consent choice itself is stored so the banner does not reappear. Without consent, this data stays in memory for the current visit only.',
   'privacy.encryptionTitle': 'Encrypted storage',
   'privacy.encryptionBody': 'Sensitive fields (names, dates, spouse names, notes, user names and emails) are stored encrypted in the database. The encryption is reversible: the API decrypts them only for authorized responses, so stored data is protected at rest. Encryption does not replace HTTPS for data in transit.',
-  'privacy.authTitle': 'Authentication',
-  'privacy.authBody': 'The session token (JWT) is kept in the browser localStorage. On shared machines use Logout when done; clearing site data also removes the token and the saved language.',
+  'privacy.retentionTitle': 'Retention and deletion',
+  'privacy.retentionBody': 'The demo database may be reset or deleted at any time. You can clear browser storage at any time through your browser settings.',
+  'privacy.rightsTitle': 'Your rights',
+  'privacy.rightsBody': 'You have the right to access, rectification, erasure, restriction of processing, data portability and objection (Art. 15–21 GDPR), and the right to lodge a complaint with a data protection supervisory authority.',
   'privacy.trackingTitle': 'No tracking',
   'privacy.trackingBody': 'No analytics or third-party trackers are included.',
+  'privacy.demoTitle': 'Use fictional data only',
+  'privacy.demoBody': 'Do not enter personal or real data. Use fictional test values only. The demo database may be reset or discarded at any time.',
+
+  // Consent banner
+  'consent.text': 'We would like to save your language choice in this browser. It is only stored if you agree.',
+  'consent.accept': 'Allow',
+  'consent.decline': 'Decline',
 } as const;
 
 export type TranslationKey = keyof typeof en;

@@ -70,7 +70,6 @@ export class AuthService {
 
   private setUser(user: User): void {
     this.user.set(user);
-    localStorage.setItem(USER_KEY, JSON.stringify(user));
   }
 
   clearSession(): void {
