@@ -192,6 +192,7 @@ export const de: Record<TranslationKey, string> = {
   'account.deleting': 'Wird gelöscht...',
   'account.deleteConfirm': 'Ihr Konto endgültig löschen?',
   'account.passwordRequired': 'Geben Sie zur Bestätigung Ihr Passwort ein.',
+  'account.deleteRestricted': 'Nur Super-Admins können Konten löschen. Bitten Sie Ihren Super-Admin, Ihr Konto zu entfernen.',
 
   // Privacy
   'privacy.title': 'Datenschutzhinweise',
@@ -209,7 +210,7 @@ export const de: Record<TranslationKey, string> = {
   'privacy.retentionTitle': 'Speicherdauer und Löschung',
   'privacy.retentionBody': 'Die Demo-Datenbank kann jederzeit zurückgesetzt oder gelöscht werden. Inaktive Super-(Eigentümer-)Konten ohne erfolgreiche Anmeldung seit 90 Tagen werden durch eine geplante Bereinigung automatisch gelöscht, zusammen mit den Familien, die sie besitzen. Browser-Speicher können Sie jederzeit über Ihre Browsereinstellungen löschen.',
   'privacy.deletionTitle': 'Kontolöschung',
-  'privacy.deletionBody': 'Sie können Ihr Konto unter Konto löschen. Dabei wird Ihr Kontodatensatz entfernt, Verknüpfungen zu von Ihnen erstellten Datensätzen werden gelöst und Ihr Browser-Speicher wird geleert. Super-Admins müssen zuerst die Familien löschen, die sie besitzen. Tokens eines gelöschten Kontos können sich nicht mehr authentifizieren.',
+  'privacy.deletionBody': 'Super-Admins können ihr eigenes Konto unter Konto löschen (nachdem sie die Familien gelöscht haben, die sie besitzen). Bearbeiter/Leser können ihr eigenes Konto nicht löschen; ein Super-Admin kann sie entfernen. Die Löschung entfernt den Kontodatensatz, trennt Verknüpfungen zu von Ihnen erstellten Datensätzen und leert den Browser-Speicher. Tokens eines gelöschten Kontos können sich nicht mehr authentifizieren.',
   'privacy.rightsTitle': 'Ihre Rechte',
   'privacy.rightsBody': 'Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15–21 DSGVO) sowie das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren.',
   'privacy.trackingTitle': 'Kein Tracking',

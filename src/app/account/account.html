@@ -25,28 +25,34 @@
     }
   </div>
 
-  <div class="card border-red-200 p-6">
-    <h2 class="font-display text-lg font-semibold text-red-800">{{ 'account.dangerTitle' | t }}</h2>
-    <p class="mt-1 text-sm text-stone-600">{{ 'account.deleteBody' | t }}</p>
+  @if (isSuper) {
+    <div class="card border-red-200 p-6">
+      <h2 class="font-display text-lg font-semibold text-red-800">{{ 'account.dangerTitle' | t }}</h2>
+      <p class="mt-1 text-sm text-stone-600">{{ 'account.deleteBody' | t }}</p>
 
-    <form class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end" (ngSubmit)="deleteAccount()">
-      <label class="label flex-1">
-        {{ 'common.password' | t }}
-        <input
-          class="input"
-          type="password"
-          name="password"
-          [(ngModel)]="password"
-          autocomplete="current-password"
-        />
-      </label>
-      <button class="btn btn-danger" type="submit" [disabled]="deleting">
-        {{ (deleting ? 'account.deleting' : 'account.deleteButton') | t }}
-      </button>
-    </form>
+      <form class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end" (ngSubmit)="deleteAccount()">
+        <label class="label flex-1">
+          {{ 'common.password' | t }}
+          <input
+            class="input"
+            type="password"
+            name="password"
+            [(ngModel)]="password"
+            autocomplete="current-password"
+          />
+        </label>
+        <button class="btn btn-danger" type="submit" [disabled]="deleting">
+          {{ (deleting ? 'account.deleting' : 'account.deleteButton') | t }}
+        </button>
+      </form>
 
-    @if (error) {
-      <p class="alert-error mt-3">{{ error }}</p>
-    }
-  </div>
+      @if (error) {
+        <p class="alert-error mt-3">{{ error }}</p>
+      }
+    </div>
+  } @else {
+    <div class="card p-6">
+      <p class="text-sm text-stone-600">{{ 'account.deleteRestricted' | t }}</p>
+    </div>
+  }
 </div>

@@ -192,6 +192,7 @@ export const tr: Record<TranslationKey, string> = {
   'account.deleting': 'Siliniyor...',
   'account.deleteConfirm': 'Hesabınız kalıcı olarak silinsin mi?',
   'account.passwordRequired': 'Onaylamak için şifrenizi girin.',
+  'account.deleteRestricted': 'Yalnızca süper yöneticiler hesapları silebilir. Hesabınızın kaldırılması için süper yöneticinizden isteyin.',
 
   // Privacy
   'privacy.title': 'Gizlilik notları',
@@ -209,7 +210,7 @@ export const tr: Record<TranslationKey, string> = {
   'privacy.retentionTitle': 'Saklama süresi ve silme',
   'privacy.retentionBody': 'Demo veritabanı her an sıfırlanabilir veya silinebilir. 90 gün boyunca başarılı giriş yapılmayan etkin olmayan süper (sahip) hesaplar, sahip oldukları ailelerle birlikte zamanlanmış bir temizlik görevi tarafından otomatik olarak silinir. Tarayıcı verilerini dilediğiniz zaman tarayıcı ayarlarınızdan temizleyebilirsiniz.',
   'privacy.deletionTitle': 'Hesap silme',
-  'privacy.deletionBody': 'Hesabınızı Hesap sayfasından silebilirsiniz. Bu işlem hesap kaydınızı kaldırır, oluşturduğunuz kayıtlarla bağlantınızı keser ve tarayıcı depolamanızı temizler. Süper yöneticiler önce sahip oldukları aileleri silmelidir. Silinen hesabın belirteçleri artık kimlik doğrulaması yapamaz.',
+  'privacy.deletionBody': 'Süper yöneticiler kendi hesaplarını Hesap sayfasından silebilir (önce sahip oldukları aileleri silmelidir). Editörler/okuyucular kendi hesaplarını silemez; süper yönetici onları kaldırabilir. Silme işlemi hesap kaydını kaldırır, oluşturduğunuz kayıtlarla bağlantıyı keser ve tarayıcı depolamasını temizler. Silinen hesabın belirteçleri artık kimlik doğrulaması yapamaz.',
   'privacy.rightsTitle': 'Haklarınız',
   'privacy.rightsBody': 'Bilgi alma, düzeltme, silme, işlemeyi kısıtlama, veri taşınabilirliği ve itiraz haklarına (GDPR Madde 15–21) ve bir veri koruma denetim makamına şikâyet etme hakkına sahipsiniz.',
   'privacy.trackingTitle': 'İzleme yok',

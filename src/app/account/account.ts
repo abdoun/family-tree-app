@@ -28,6 +28,10 @@ export class Account {
     return this.auth.currentUser();
   }
 
+  get isSuper(): boolean {
+    return this.user?.role === 'super';
+  }
+
   roleBadge(role: string): string {
     if (role === 'super') {
       return 'badge bg-amber-100 text-amber-800';

@@ -190,6 +190,7 @@ export const en = {
   'account.deleting': 'Deleting...',
   'account.deleteConfirm': 'Delete your account permanently?',
   'account.passwordRequired': 'Enter your password to confirm.',
+  'account.deleteRestricted': 'Only super admins can delete accounts. Ask your super admin to remove your account.',
 
   // Privacy
   'privacy.title': 'Privacy notes',
@@ -207,7 +208,7 @@ export const en = {
   'privacy.retentionTitle': 'Retention and deletion',
   'privacy.retentionBody': 'The demo database may be reset or deleted at any time. Inactive super (owner) accounts with no successful login for 90 days are automatically deleted by a scheduled cleanup, together with the families they own. You can clear browser storage at any time through your browser settings.',
   'privacy.deletionTitle': 'Account deletion',
-  'privacy.deletionBody': 'You can delete your account under Account. This removes your account record, unlinks you from records you created and clears your browser storage. Super admins must delete the families they own first. Tokens of a deleted account can no longer authenticate.',
+  'privacy.deletionBody': 'Super admins can delete their own account under Account (after deleting the families they own). Editors/readers cannot delete their own account; a super admin can remove them. Deletion removes the account record, unlinks records you created, and clears your browser storage. Tokens of a deleted account can no longer authenticate.',
   'privacy.rightsTitle': 'Your rights',
   'privacy.rightsBody': 'You have the right to access, rectification, erasure, restriction of processing, data portability and objection (Art. 15–21 GDPR), and the right to lodge a complaint with a data protection supervisory authority.',
   'privacy.trackingTitle': 'No tracking',
