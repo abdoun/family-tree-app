@@ -180,7 +180,7 @@ export const ar: Record<TranslationKey, string> = {
   'diagram.addChild': 'إضافة ابن/ابنة',
   'diagram.noFamilies': 'لا توجد عائلات متاحة.',
   'personDialog.newTitle': 'شخص جديد',
-  'personDialog.childTitle': 'طفل جديد',
+  'personDialog.childTitle': 'ابن/ابنة جديدة',
   'personDialog.editTitle': 'تعديل الشخص',
 
   // Account
