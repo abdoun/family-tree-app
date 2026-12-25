@@ -177,7 +177,7 @@ export const ar: Record<TranslationKey, string> = {
   'diagram.loading': 'جارٍ تحميل المخطط...',
   'diagram.empty': 'لا يوجد أشخاص في هذه العائلة بعد.',
   'diagram.addRoot': 'إضافة أول شخص',
-  'diagram.addChild': 'إضافة طفل',
+  'diagram.addChild': 'إضافة ابن/ابنة',
   'diagram.noFamilies': 'لا توجد عائلات متاحة.',
   'personDialog.newTitle': 'شخص جديد',
   'personDialog.childTitle': 'طفل جديد',
