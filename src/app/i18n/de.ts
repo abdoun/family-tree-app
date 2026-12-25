@@ -77,6 +77,12 @@ export const de: Record<TranslationKey, string> = {
   // Persons
   'persons.title': 'Personen',
   'persons.subtitle': 'Alle Personen, die in Ihren Familien erfasst sind.',
+  'persons.search': 'Suche',
+  'persons.searchPlaceholder': 'Name...',
+  'persons.allFamilies': 'Alle Familien',
+  'persons.filter': 'Filtern',
+  'persons.clear': 'Zurücksetzen',
+  'persons.total': 'Gesamt',
   'persons.new': 'Neue Person',
   'persons.loading': 'Personen werden geladen...',
   'persons.empty': 'Keine Personen gefunden.',

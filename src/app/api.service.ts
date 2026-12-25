@@ -42,4 +42,33 @@ export class ApiService {
     }
     return res as T;
   }
+
+  /** Fetches a paginated endpoint and returns data + meta. */
+  async getPage<T>(path: string, params: Record<string, string | number | null | undefined> = {}): Promise<Paginated<T>> {
+    const search = new URLSearchParams();
+    for (const [k, v] of Object.entries(params)) {
+      if (v !== null && v !== undefined && v !== '') search.set(k, String(v));
+    }
+    const qs = search.toString();
+    const res = await this.get<any>(qs ? `${path}?${qs}` : path);
+    const data = Array.isArray(res) ? res : (res.data ?? []);
+    const meta = res?.meta ?? { current_page: 1, last_page: 1, per_page: data.length || 15, total: data.length };
+    return { data, meta };
+  }
+
+  /** Fetches all pages from a paginated endpoint. */
+  async getAllPages<T>(path: string, params: Record<string, string | number | null | undefined> = {}): Promise<T[]> {
+    const first = await this.getPage<T>(path, { ...params, page: 1 });
+    const items = [...first.data];
+    for (let p = 2; p <= first.meta.last_page; p++) {
+      const next = await this.getPage<T>(path, { ...params, page: p });
+      items.push(...next.data);
+    }
+    return items;
+  }
+}
+
+export interface Paginated<T> {
+  data: T[];
+  meta: { current_page: number; last_page: number; per_page: number; total: number };
 }

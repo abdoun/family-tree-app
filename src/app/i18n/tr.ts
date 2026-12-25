@@ -77,6 +77,12 @@ export const tr: Record<TranslationKey, string> = {
   // Persons
   'persons.title': 'Kişiler',
   'persons.subtitle': 'Ailelerinizde kayıtlı herkes.',
+  'persons.search': 'Ara',
+  'persons.searchPlaceholder': 'Ad...',
+  'persons.allFamilies': 'Tüm aileler',
+  'persons.filter': 'Filtrele',
+  'persons.clear': 'Temizle',
+  'persons.total': 'Toplam',
   'persons.new': 'Yeni kişi',
   'persons.loading': 'Kişiler yükleniyor...',
   'persons.empty': 'Kişi bulunamadı.',

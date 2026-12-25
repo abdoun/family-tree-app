@@ -1,5 +1,6 @@
-import { ChangeDetectorRef, Component, inject } from '@angular/core';
+import { ChangeDetectorRef, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { FormsModule } from '@angular/forms';
 import { ApiService } from '../api.service';
 import { extractApiError } from '../error';
 import { AuthService } from '../auth.service';
@@ -9,17 +10,25 @@ import { Icon } from '../shared/icon';
 import type { Family, Person } from '../models';
 
 @Component({
-  imports: [RouterLink, TranslatePipe, Icon],
+  imports: [RouterLink, FormsModule, TranslatePipe, Icon],
   selector: 'app-persons',
   templateUrl: './persons.html',
   styleUrl: './persons.css',
 })
 export class Persons {
+  all: Person[] = [];
+  filtered: Person[] = [];
   persons: Person[] = [];
   families: Family[] = [];
   loading = true;
   error: string | null = null;
   canCreate = false;
+
+  search = '';
+  familyFilter: number | null = null;
+  page = 1;
+  readonly perPage = 15;
+  meta = { current_page: 1, last_page: 1, per_page: 15, total: 0 };
 
   constructor(
     private api: ApiService,
@@ -27,14 +36,14 @@ export class Persons {
     private cd: ChangeDetectorRef,
     private i18n: I18n,
   ) {
-    void this.load();
+    void this.init();
   }
 
   get currentUser() {
     return this.auth.currentUser();
   }
 
-  canEdit(person: Person): boolean {
+  canEdit(_person: Person): boolean {
     const user = this.currentUser;
     return !!user && (user.role === 'editor' || user.role === 'super');
   }
@@ -53,14 +62,23 @@ export class Persons {
     return !person.died_date && !!person.status;
   }
 
+  async init(): Promise<void> {
+    try {
+      this.families = await this.api.getAll<Family>('/families');
+    } catch {
+      this.families = [];
+    }
+    const user = this.currentUser;
+    this.canCreate = !!user && (user.role === 'editor' || user.role === 'super');
+    await this.load();
+  }
+
   async load(): Promise<void> {
     this.loading = true;
     this.error = null;
     try {
-      this.persons = await this.api.getAll<Person>('/persons');
-      this.families = await this.api.getAll<Family>('/families');
-      const user = this.currentUser;
-      this.canCreate = !!user && (user.role === 'editor' || user.role === 'super');
+      this.all = await this.api.getAllPages<Person>('/persons');
+      this.applyFilter(false);
     } catch (err: unknown) {
       this.error = extractApiError(err, this.i18n.t('common.error'));
     } finally {
@@ -69,15 +87,53 @@ export class Persons {
     }
   }
 
+  applyFilter(resetPage = true): void {
+    if (resetPage) this.page = 1;
+    const q = this.search.trim().toLowerCase();
+    this.filtered = this.all.filter((p) => {
+      if (this.familyFilter !== null && p.family_id !== this.familyFilter) return false;
+      if (q && !p.name.toLowerCase().includes(q)) return false;
+      return true;
+    });
+    const total = this.filtered.length;
+    const last = Math.max(1, Math.ceil(total / this.perPage));
+    this.page = Math.min(this.page, last);
+    this.meta = { current_page: this.page, last_page: last, per_page: this.perPage, total };
+    const start = (this.page - 1) * this.perPage;
+    this.persons = this.filtered.slice(start, start + this.perPage);
+    this.cd.detectChanges();
+  }
+
+  clearFilter(): void {
+    this.search = '';
+    this.familyFilter = null;
+    this.applyFilter();
+  }
+
+  goToPage(page: number): void {
+    if (page < 1 || page > this.meta.last_page) return;
+    this.page = page;
+    this.applyFilter(false);
+  }
+
+  get pages(): number[] {
+    const last = this.meta.last_page;
+    const current = this.meta.current_page;
+    const start = Math.max(1, current - 2);
+    const end = Math.min(last, current + 2);
+    const out: number[] = [];
+    for (let i = start; i <= end; i++) out.push(i);
+    return out;
+  }
+
   async remove(person: Person): Promise<void> {
-    if (!window.confirm(this.i18n.t('persons.deleteConfirm', { name: person.name }))) {
-      return;
-    }
+    if (!window.confirm(this.i18n.t('persons.deleteConfirm', { name: person.name }))) return;
     try {
       await this.api.delete(`/persons/${person.id}`);
       await this.load();
     } catch (err: unknown) {
       this.error = extractApiError(err, this.i18n.t('common.error'));
+      this.cd.detectChanges();
     }
   }
 

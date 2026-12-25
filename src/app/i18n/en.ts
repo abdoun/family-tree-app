@@ -75,6 +75,12 @@ export const en = {
   // Persons
   'persons.title': 'Persons',
   'persons.subtitle': 'Everyone recorded across your families.',
+  'persons.search': 'Search',
+  'persons.searchPlaceholder': 'Name...',
+  'persons.allFamilies': 'All families',
+  'persons.filter': 'Filter',
+  'persons.clear': 'Clear',
+  'persons.total': 'Total',
   'persons.new': 'New person',
   'persons.loading': 'Loading persons...',
   'persons.empty': 'No persons found.',

@@ -11,6 +11,28 @@
     }
   </div>
 
+  <div class="card p-4">
+    <div class="flex flex-wrap items-end gap-3">
+      <label class="label min-w-[14rem] flex-1">
+        {{ 'persons.search' | t }}
+        <input class="input" type="search" name="search" [(ngModel)]="search" [placeholder]="'persons.searchPlaceholder' | t" (keyup.enter)="applyFilter()" />
+      </label>
+      <label class="label min-w-[12rem]">
+        {{ 'families.colFamily' | t }}
+        <select class="input" name="familyFilter" [(ngModel)]="familyFilter" (change)="applyFilter()">
+          <option [ngValue]="null">{{ 'persons.allFamilies' | t }}</option>
+          @for (family of families; track family.id) {
+            <option [ngValue]="family.id">{{ family.name }}</option>
+          }
+        </select>
+      </label>
+      <div class="flex gap-2">
+        <button class="btn btn-secondary" type="button" (click)="applyFilter()">{{ 'persons.filter' | t }}</button>
+        <button class="btn btn-secondary" type="button" (click)="clearFilter()">{{ 'persons.clear' | t }}</button>
+      </div>
+    </div>
+  </div>
+
   @if (loading) {
     <div class="flex items-center gap-3 text-sm text-stone-500">
       <span class="spinner"></span> {{ 'persons.loading' | t }}
@@ -29,8 +51,6 @@
           <thead>
             <tr>
               <th>{{ 'persons.colName' | t }}</th>
-              <th>{{ 'persons.colGender' | t }}</th>
-              <th>{{ 'persons.colStatus' | t }}</th>
               <th>{{ 'families.colFamily' | t }}</th>
               <th class="text-end">{{ 'common.actions' | t }}</th>
             </tr>
@@ -38,13 +58,18 @@
           <tbody>
             @for (person of persons; track person.id) {
               <tr>
-                <td class="font-medium text-stone-900">{{ person.name }}</td>
                 <td>
-                  <span [class]="genderBadge(person.gender)">{{ (person.gender === 'f' ? 'common.female' : 'common.male') | t }}</span>
-                </td>
-                <td>
-                  @if (!isAlive(person)) {
-                    <span class="badge badge-neutral">{{ 'common.dead' | t }}</span>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-medium text-stone-900">{{ person.name }}</span>
+                    <span [class]="genderBadge(person.gender)">{{ (person.gender === 'f' ? 'common.female' : 'common.male') | t }}</span>
+                    @if (!isAlive(person)) {
+                      <span class="badge badge-neutral">{{ 'common.dead' | t }}</span>
+                    }
+                  </div>
+                  @if (person.born_date || person.died_date) {
+                    <div class="mt-0.5 text-xs text-stone-500">
+                      {{ person.born_date || '—' }}@if (person.died_date) { – {{ person.died_date }} }
+                    </div>
                   }
                 </td>
                 <td class="text-stone-500">{{ familyName(person.family_id) }}</td>
@@ -66,6 +91,17 @@
             }
           </tbody>
         </table>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 border-t border-stone-200 px-4 py-3 text-sm">
+        <span class="text-stone-500">{{ 'persons.total' | t }}: {{ meta.total }}</span>
+        <div class="flex items-center gap-1">
+          <button class="btn btn-secondary btn-sm" type="button" (click)="goToPage(page - 1)" [disabled]="page <= 1">‹</button>
+          @for (p of pages; track p) {
+            <button class="btn btn-sm" [class.btn-primary]="p === page" [class.btn-secondary]="p !== page" type="button" (click)="goToPage(p)">{{ p }}</button>
+          }
+          <button class="btn btn-secondary btn-sm" type="button" (click)="goToPage(page + 1)" [disabled]="page >= meta.last_page">›</button>
+        </div>
       </div>
     </div>
   }

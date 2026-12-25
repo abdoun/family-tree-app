@@ -77,6 +77,12 @@ export const ar: Record<TranslationKey, string> = {
   // Persons
   'persons.title': 'الأشخاص',
   'persons.subtitle': 'كل شخص مسجّل في عائلاتك.',
+  'persons.search': 'بحث',
+  'persons.searchPlaceholder': 'الاسم...',
+  'persons.allFamilies': 'كل العائلات',
+  'persons.filter': 'تصفية',
+  'persons.clear': 'مسح',
+  'persons.total': 'الإجمالي',
   'persons.new': 'شخص جديد',
   'persons.loading': 'جارٍ تحميل الأشخاص...',
   'persons.empty': 'لا يوجد أشخاص.',
