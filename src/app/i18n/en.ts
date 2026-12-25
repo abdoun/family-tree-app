@@ -199,7 +199,7 @@ export const en = {
   'privacy.encryptionTitle': 'Encrypted storage',
   'privacy.encryptionBody': 'Sensitive fields (names, dates, spouse names, notes, user names and emails) are stored encrypted in the database. The encryption is reversible: the API decrypts them only for authorized responses, so stored data is protected at rest. Encryption does not replace HTTPS for data in transit.',
   'privacy.retentionTitle': 'Retention and deletion',
-  'privacy.retentionBody': 'The demo database may be reset or deleted at any time. You can clear browser storage at any time through your browser settings.',
+  'privacy.retentionBody': 'The demo database may be reset or deleted at any time. Inactive super (owner) accounts with no successful login for 90 days are automatically deleted by a scheduled cleanup, together with the families they own. You can clear browser storage at any time through your browser settings.',
   'privacy.deletionTitle': 'Account deletion',
   'privacy.deletionBody': 'You can delete your account under Account. This removes your account record, unlinks you from records you created and clears your browser storage. Super admins must delete the families they own first. Tokens of a deleted account can no longer authenticate.',
   'privacy.rightsTitle': 'Your rights',

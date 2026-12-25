@@ -201,7 +201,7 @@ export const tr: Record<TranslationKey, string> = {
   'privacy.encryptionTitle': 'Şifrelenmiş depolama',
   'privacy.encryptionBody': 'Hassas alanlar (adlar, tarihler, eş adları, notlar, kullanıcı adları ve e-postaları) veritabanında şifrelenmiş olarak saklanır. Şifreleme geri döndürülebilir: API bunları yalnızca yetkili yanıtlar için çözer; böylece saklanan veriler korunur. Şifreleme, aktarım sırasındaki veriler için HTTPS yerine geçmez.',
   'privacy.retentionTitle': 'Saklama süresi ve silme',
-  'privacy.retentionBody': 'Demo veritabanı her an sıfırlanabilir veya silinebilir. Tarayıcı verilerini dilediğiniz zaman tarayıcı ayarlarınızdan temizleyebilirsiniz.',
+  'privacy.retentionBody': 'Demo veritabanı her an sıfırlanabilir veya silinebilir. 90 gün boyunca başarılı giriş yapılmayan etkin olmayan süper (sahip) hesaplar, sahip oldukları ailelerle birlikte zamanlanmış bir temizlik görevi tarafından otomatik olarak silinir. Tarayıcı verilerini dilediğiniz zaman tarayıcı ayarlarınızdan temizleyebilirsiniz.',
   'privacy.deletionTitle': 'Hesap silme',
   'privacy.deletionBody': 'Hesabınızı Hesap sayfasından silebilirsiniz. Bu işlem hesap kaydınızı kaldırır, oluşturduğunuz kayıtlarla bağlantınızı keser ve tarayıcı depolamanızı temizler. Süper yöneticiler önce sahip oldukları aileleri silmelidir. Silinen hesabın belirteçleri artık kimlik doğrulaması yapamaz.',
   'privacy.rightsTitle': 'Haklarınız',

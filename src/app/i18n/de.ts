@@ -201,7 +201,7 @@ export const de: Record<TranslationKey, string> = {
   'privacy.encryptionTitle': 'Verschlüsselte Speicherung',
   'privacy.encryptionBody': 'Sensible Felder (Namen, Daten, Namen von Ehepartnern, Notizen, Benutzernamen und E-Mail-Adressen) werden verschlüsselt in der Datenbank gespeichert. Die Verschlüsselung ist umkehrbar: Die API entschlüsselt sie nur für autorisierte Antworten, sodass die gespeicherten Daten geschützt sind. Verschlüsselung ersetzt kein HTTPS für Daten während der Übertragung.',
   'privacy.retentionTitle': 'Speicherdauer und Löschung',
-  'privacy.retentionBody': 'Die Demo-Datenbank kann jederzeit zurückgesetzt oder gelöscht werden. Browser-Speicher können Sie jederzeit über Ihre Browsereinstellungen löschen.',
+  'privacy.retentionBody': 'Die Demo-Datenbank kann jederzeit zurückgesetzt oder gelöscht werden. Inaktive Super-(Eigentümer-)Konten ohne erfolgreiche Anmeldung seit 90 Tagen werden durch eine geplante Bereinigung automatisch gelöscht, zusammen mit den Familien, die sie besitzen. Browser-Speicher können Sie jederzeit über Ihre Browsereinstellungen löschen.',
   'privacy.deletionTitle': 'Kontolöschung',
   'privacy.deletionBody': 'Sie können Ihr Konto unter Konto löschen. Dabei wird Ihr Kontodatensatz entfernt, Verknüpfungen zu von Ihnen erstellten Datensätzen werden gelöst und Ihr Browser-Speicher wird geleert. Super-Admins müssen zuerst die Familien löschen, die sie besitzen. Tokens eines gelöschten Kontos können sich nicht mehr authentifizieren.',
   'privacy.rightsTitle': 'Ihre Rechte',

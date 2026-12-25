@@ -137,7 +137,7 @@ If you set `API_BASE_URL` to an absolute URL on another origin, also allow the a
 - The login token (JWT) is kept in `localStorage` as strictly necessary storage (§ 25(2) TDDDG).
 - The **language preference is only persisted after consent** via the in-app banner; declining keeps it in memory for the visit and stores nothing (§ 25(1) TDDDG). The consent decision itself is remembered so the banner does not reappear.
 - Accounts can be deleted in-app under **Account**: the account record is removed, records you created are unlinked and browser storage is cleared (super admins must delete the families they own first).
-- The demo database can be reset or discarded at any time.
+- The demo database can be reset or discarded at any time. Inactive super (owner) accounts with no successful login for 90 days are automatically deleted by a scheduled cleanup, together with the families they own.
 - No analytics or third-party trackers are included.
 
 ## License
