@@ -107,21 +107,22 @@ Build and run the app with nginx serving the production bundle:
 docker compose up -d --build
 ```
 
-Open `http://localhost:8081` (or your `FRONTEND_PORT`).
+Open `http://localhost:8091` (or your `FRONTEND_PORT`).
 
 Configuration via environment variables (see `.env.example`, copy it to `.env` to override):
 
 | Variable        | Default                        | Description                                                                 |
 | --------------- | ------------------------------ | --------------------------------------------------------------------------- |
-| `FRONTEND_PORT` | `8081`                         | Port the app is published on                                                |
-| `API_UPSTREAM`  | `host.docker.internal:8080`     | Where nginx proxies `/api/` (the family-tree API)                            |
+| `FRONTEND_PORT` | `8091`                         | Port the app is published on                                                |
+| `API_UPSTREAM`  | `host.docker.internal:8090`    | Where nginx proxies `/api/` (the family-tree API, host-published port)      |
 | `API_BASE_URL`  | `/api/v1`                      | API base URL used by the browser; same origin through the proxy, so no CORS  |
 
 Without compose:
 
 ```bash
 docker build -t family-tree-app .
-docker run -d --name family-tree-app -p 8081:80 \
+docker run -d --name family-tree-app -p 8091:80 \
+  -e API_UPSTREAM=host.docker.internal:8090 \
   --add-host host.docker.internal:host-gateway family-tree-app
 ```
 
