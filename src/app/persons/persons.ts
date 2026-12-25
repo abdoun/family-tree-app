@@ -26,6 +26,10 @@ export class Persons {
 
   search = '';
   familyFilter: number | null = null;
+  genderFilter: '' | 'm' | 'f' = '';
+  statusFilter: '' | 'alive' | 'dead' = '';
+  sortBy: 'born_date' | 'name' = 'born_date';
+  sortDir: 'asc' | 'desc' = 'asc';
   page = 1;
   readonly perPage = 15;
   meta = { current_page: 1, last_page: 1, per_page: 15, total: 0 };
@@ -92,8 +96,21 @@ export class Persons {
     const q = this.search.trim().toLowerCase();
     this.filtered = this.all.filter((p) => {
       if (this.familyFilter !== null && p.family_id !== this.familyFilter) return false;
+      if (this.genderFilter && p.gender !== this.genderFilter) return false;
+      if (this.statusFilter === 'alive' && !this.isAlive(p)) return false;
+      if (this.statusFilter === 'dead' && this.isAlive(p)) return false;
       if (q && !p.name.toLowerCase().includes(q)) return false;
       return true;
+    });
+    const dir = this.sortDir === 'asc' ? 1 : -1;
+    this.filtered.sort((a, b) => {
+      if (this.sortBy === 'name') return a.name.localeCompare(b.name) * dir;
+      const ad = a.born_date ?? '';
+      const bd = b.born_date ?? '';
+      if (!ad && !bd) return a.name.localeCompare(b.name) * dir;
+      if (!ad) return 1;
+      if (!bd) return -1;
+      return ad.localeCompare(bd) * dir || a.name.localeCompare(b.name) * dir;
     });
     const total = this.filtered.length;
     const last = Math.max(1, Math.ceil(total / this.perPage));
@@ -107,6 +124,10 @@ export class Persons {
   clearFilter(): void {
     this.search = '';
     this.familyFilter = null;
+    this.genderFilter = '';
+    this.statusFilter = '';
+    this.sortBy = 'born_date';
+    this.sortDir = 'asc';
     this.applyFilter();
   }
 
