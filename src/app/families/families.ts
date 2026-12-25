@@ -5,10 +5,11 @@ import { extractApiError } from '../error';
 import { AuthService } from '../auth.service';
 import { I18n } from '../i18n/i18n.service';
 import { TranslatePipe } from '../i18n/translate.pipe';
+import { Icon } from '../shared/icon';
 import type { Family } from '../models';
 
 @Component({
-  imports: [RouterLink, TranslatePipe],
+  imports: [RouterLink, TranslatePipe, Icon],
   selector: 'app-families',
   templateUrl: './families.html',
   styleUrl: './families.css',

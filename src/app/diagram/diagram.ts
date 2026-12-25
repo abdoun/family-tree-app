@@ -6,12 +6,13 @@ import { extractApiError } from '../error';
 import { AuthService } from '../auth.service';
 import { I18n } from '../i18n/i18n.service';
 import { TranslatePipe } from '../i18n/translate.pipe';
+import { Icon } from '../shared/icon';
 import type { Family, Person } from '../models';
 
 type Gender = 'm' | 'f';
 
 @Component({
-  imports: [FormsModule, NgTemplateOutlet, TranslatePipe],
+  imports: [FormsModule, NgTemplateOutlet, TranslatePipe, Icon],
   selector: 'app-diagram',
   templateUrl: './diagram.html',
   styleUrl: './diagram.css',
