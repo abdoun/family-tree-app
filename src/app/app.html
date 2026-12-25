@@ -1,15 +1,30 @@
 <app-nav />
 <main class="mx-auto w-full max-w-6xl flex-1 px-4 py-6">
-  <div class="mb-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-2.5 text-sm text-amber-900" role="note">
-    <p>
-      <span class="font-semibold">{{ 'demo.title' | t }}</span>
-      {{ 'demo.warning' | t }}
-      {{ 'demo.seeThe' | t }}
-      <a class="font-medium underline underline-offset-2 hover:text-amber-950" routerLink="/privacy">{{ 'demo.privacyNotes' | t }}</a>
-      {{ 'demo.forDetails' | t }}
-    </p>
-    <p class="mt-0.5 text-xs text-amber-800/80">🔒 {{ 'demo.encryptionHint' | t }}</p>
-  </div>
+  @if (!demoDismissed()) {
+    <div class="mb-4 flex items-start gap-3 rounded-lg border border-amber-200 bg-amber-50 px-4 py-2.5 text-sm text-amber-900" role="note">
+      <div class="min-w-0 flex-1">
+        <p>
+          <span class="font-semibold">{{ 'demo.title' | t }}</span>
+          {{ 'demo.warning' | t }}
+          {{ 'demo.seeThe' | t }}
+          <a class="font-medium underline underline-offset-2 hover:text-amber-950" routerLink="/privacy">{{ 'demo.privacyNotes' | t }}</a>
+          {{ 'demo.forDetails' | t }}
+        </p>
+        <p class="mt-0.5 text-xs text-amber-800/80">🔒 {{ 'demo.encryptionHint' | t }}</p>
+      </div>
+      <button
+        type="button"
+        class="-mt-0.5 -mr-1 shrink-0 rounded p-1 text-amber-700 hover:bg-amber-100 hover:text-amber-950"
+        [attr.aria-label]="'demo.dismiss' | t"
+        [attr.title]="'demo.dismiss' | t"
+        (click)="dismissDemo()"
+      >
+        <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path d="M6.28 5.22a.75.75 0 0 0-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 1 0 1.06 1.06L10 11.06l3.72 3.72a.75.75 0 1 0 1.06-1.06L11.06 10l3.72-3.72a.75.75 0 0 0-1.06-1.06L10 8.94 6.28 5.22Z" />
+        </svg>
+      </button>
+    </div>
+  }
   <router-outlet />
 </main>
 <app-footer />

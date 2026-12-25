@@ -154,6 +154,7 @@ export const en = {
   'demo.warning': 'Do not enter personal or real data — use fictional test values only.',
   'demo.seeThe': 'See the',
   'demo.privacyNotes': 'privacy notes',
+  'demo.dismiss': 'Dismiss notice',
   'demo.forDetails': 'for details.',
   'demo.encryptionHint': 'Sensitive data is stored encrypted.',
   'footer.demoApplication': 'demo application',

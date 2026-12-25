@@ -156,6 +156,7 @@ export const ar: Record<TranslationKey, string> = {
   'demo.warning': 'لا تُدخل بيانات شخصية أو حقيقية — استخدم قيمًا تجريبية خيالية فقط.',
   'demo.seeThe': 'راجع',
   'demo.privacyNotes': 'ملاحظات الخصوصية',
+  'demo.dismiss': 'إخفاء الإشعار',
   'demo.forDetails': 'للتفاصيل.',
   'demo.encryptionHint': 'تُخزَّن البيانات الحساسة مشفّرة.',
   'footer.demoApplication': 'تطبيق تجريبي',

@@ -156,6 +156,7 @@ export const de: Record<TranslationKey, string> = {
   'demo.warning': 'Geben Sie keine persönlichen oder echten Daten ein — verwenden Sie nur fiktive Testwerte.',
   'demo.seeThe': 'Siehe',
   'demo.privacyNotes': 'Datenschutzhinweise',
+  'demo.dismiss': 'Hinweis ausblenden',
   'demo.forDetails': 'für Details.',
   'demo.encryptionHint': 'Sensible Daten werden verschlüsselt gespeichert.',
   'footer.demoApplication': 'Demo-Anwendung',

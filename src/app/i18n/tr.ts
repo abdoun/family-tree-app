@@ -156,6 +156,7 @@ export const tr: Record<TranslationKey, string> = {
   'demo.warning': 'Kişisel veya gerçek veri girmeyin — yalnızca kurgusal test değerleri kullanın.',
   'demo.seeThe': 'Ayrıntılar için',
   'demo.privacyNotes': 'gizlilik notlarına',
+  'demo.dismiss': 'Bildirimi kapat',
   'demo.forDetails': 'bakın.',
   'demo.encryptionHint': 'Hassas veriler şifrelenmiş olarak saklanır.',
   'footer.demoApplication': 'demo uygulaması',
