@@ -1,1 +1,15 @@
-/* Tree styling uses the global design system (styles.css) and Tailwind utilities. */
+.node-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 0.375rem;
+  border: 1px solid #d6d3d1;
+  background: #fff;
+  color: #57534e;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+.node-action:hover { background: #ecfdf5; border-color: #6ee7b7; color: #047857; }
+.node-action-danger:hover { background: #fef2f2; border-color: #fca5a5; color: #b91c1c; }

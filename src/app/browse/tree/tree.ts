@@ -1,57 +1,92 @@
 import { ChangeDetectorRef, Component, inject } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { ApiService } from '../../api.service';
 import { extractApiError } from '../../error';
+import { AuthService } from '../../auth.service';
 import { I18n } from '../../i18n/i18n.service';
 import { TranslatePipe } from '../../i18n/translate.pipe';
 import type { Family, Person } from '../../models';
 
+type Gender = 'm' | 'f';
+
 interface TreeNode {
   person: Person;
   depth: number;
+  hasChildren: boolean;
+  collapsed: boolean;
 }
 
-interface FamilyNodes {
+interface FamilyTree {
   family: Family;
+  roots: Person[];
   nodes: TreeNode[];
 }
 
 @Component({
-  imports: [TranslatePipe],
+  imports: [FormsModule, TranslatePipe],
   selector: 'app-tree',
   templateUrl: './tree.html',
   styleUrl: './tree.css',
 })
 export class Tree {
+  private api = inject(ApiService);
+  private auth = inject(AuthService);
+  private i18n = inject(I18n);
+  private cd = inject(ChangeDetectorRef);
+
   families: Family[] = [];
-  familyNodes: FamilyNodes[] = [];
+  familyTrees: FamilyTree[] = [];
+  allPersons: Person[] = [];
   loading = true;
   error: string | null = null;
-  allPersons: Person[] = [];
+  private collapsed = new Set<number>();
 
-  constructor(
-    private api: ApiService,
-    private cd: ChangeDetectorRef,
-    private i18n: I18n,
-  ) {
+  // dialog state
+  dialogOpen = false;
+  dialogFamilyId: number | null = null;
+  dialogPerson: Person | null = null;
+  dialogTitleKey = 'personDialog.newTitle';
+  name = '';
+  gender: Gender = 'm';
+  status = true;
+  bornDate = '';
+  diedDate = '';
+  spouseName = '';
+  notes = '';
+  parentId: number | null = null;
+  saving = false;
+  dialogError: string | null = null;
+
+  get deceased(): boolean { return !this.status; }
+  set deceased(v: boolean) { this.status = !v; }
+
+  constructor() {
     void this.load();
+  }
+
+  get canEdit(): boolean {
+    const role = this.auth.currentUser()?.role;
+    return role === 'editor' || role === 'super';
+  }
+
+  isAlive(person: Person): boolean {
+    return !person.died_date && !!person.status;
   }
 
   async load(): Promise<void> {
     this.loading = true;
     this.error = null;
     try {
-      const families = await this.api.getAll<Family>('/families');
-      this.families = families;
-
-      const byFamily = new Map<number, TreeNode[]>();
-      for (const family of families) {
+      this.families = await this.api.getAll<Family>('/families');
+      this.allPersons = [];
+      const trees: FamilyTree[] = [];
+      for (const family of this.families) {
         const roots = await this.api.getAll<Person>(`/families/${family.id}/tree`);
-        const list: TreeNode[] = [];
-        this.collect(roots, 0, list);
-        byFamily.set(family.id, list);
+        this.collectAll(roots);
+        trees.push({ family, roots, nodes: [] });
       }
-
-      this.familyNodes = families.map((family) => ({ family, nodes: byFamily.get(family.id) ?? [] }));
+      this.familyTrees = trees;
+      this.rebuildNodes();
     } catch (err: unknown) {
       this.error = extractApiError(err, this.i18n.t('common.error'));
     } finally {
@@ -60,48 +95,161 @@ export class Tree {
     }
   }
 
-  private collect(roots: Person[], depth: number, out: TreeNode[]): void {
-    for (const person of roots) {
-      this.allPersons.push(person);
-      out.push({ person, depth });
-      if (person.children && person.children.length > 0) {
-        this.collect(person.children, depth + 1, out);
+  private collectAll(persons: Person[]): void {
+    for (const p of persons) {
+      this.allPersons.push(p);
+      if (p.children?.length) this.collectAll(p.children);
+    }
+  }
+
+  private rebuildNodes(): void {
+    for (const ft of this.familyTrees) {
+      const out: TreeNode[] = [];
+      this.flatten(ft.roots, 0, out);
+      ft.nodes = out;
+    }
+  }
+
+  private flatten(persons: Person[], depth: number, out: TreeNode[]): void {
+    for (const person of persons) {
+      const hasChildren = !!person.children && person.children.length > 0;
+      const collapsed = this.collapsed.has(person.id);
+      out.push({ person, depth, hasChildren, collapsed });
+      if (hasChildren && !collapsed) {
+        this.flatten(person.children!, depth + 1, out);
       }
     }
   }
 
-  initials(name: string): string {
-    return name
-      .split(/\s+/)
-      .map((part) => part.charAt(0))
-      .slice(0, 2)
-      .join('')
-      .toUpperCase();
+  toggle(personId: number): void {
+    if (this.collapsed.has(personId)) this.collapsed.delete(personId);
+    else this.collapsed.add(personId);
+    this.rebuildNodes();
   }
 
-  avatarClass(gender: string): string {
-    const base =
-      'flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-semibold';
-    return gender === 'f' ? `${base} bg-rose-100 text-rose-700` : `${base} bg-sky-100 text-sky-700`;
+  expandAll(): void {
+    this.collapsed.clear();
+    this.rebuildNodes();
   }
 
-  findSpouse(person: Person): Person | null {
-    if (!person.spouse_name) {
-      return null;
+  collapseAll(): void {
+    this.collapsed.clear();
+    for (const p of this.allPersons) {
+      if (p.children?.length) this.collapsed.add(p.id);
     }
-    return (
-      this.allPersons.find(
-        (p) => p.id !== person.id && (p.name === person.spouse_name || p.spouse_name === person.name),
-      ) ?? null
-    );
+    this.rebuildNodes();
   }
 
-  /** Returns the display name of the person's spouse, if any. */
-  spouseName(person: Person): string | null {
-    const spouse = this.findSpouse(person);
-    if (spouse) {
-      return spouse.name;
+  hasAnyChildren(): boolean {
+    return this.allPersons.some((p) => p.children && p.children.length > 0);
+  }
+
+  personSpouseName(person: Person): string | null {
+    const spouse = person.spouse_name
+      ? this.allPersons.find((p) => p.id !== person.id && (p.name === person.spouse_name || p.spouse_name === person.name))
+      : null;
+    return spouse?.name ?? person.spouse_name ?? null;
+  }
+
+  familyPersons(familyId: number): Person[] {
+    return this.allPersons.filter((p) => p.family_id === familyId);
+  }
+
+  parentOptions(): Person[] {
+    if (this.dialogFamilyId === null) return [];
+    return this.familyPersons(this.dialogFamilyId).filter((p) => p.id !== this.dialogPerson?.id);
+  }
+
+  openAddRoot(familyId: number): void {
+    this.resetDialog();
+    this.dialogFamilyId = familyId;
+    this.dialogTitleKey = 'personDialog.newTitle';
+    this.parentId = null;
+    this.dialogOpen = true;
+  }
+
+  openAddChild(person: Person): void {
+    this.resetDialog();
+    this.dialogFamilyId = person.family_id;
+    this.dialogTitleKey = 'personDialog.childTitle';
+    this.parentId = person.id;
+    this.dialogOpen = true;
+  }
+
+  openEdit(person: Person): void {
+    this.resetDialog();
+    this.dialogFamilyId = person.family_id;
+    this.dialogPerson = person;
+    this.dialogTitleKey = 'personDialog.editTitle';
+    this.name = person.name;
+    this.gender = person.gender;
+    this.status = !!person.status;
+    this.bornDate = person.born_date ?? '';
+    this.diedDate = person.died_date ?? '';
+    this.spouseName = person.spouse_name ?? '';
+    this.notes = person.notes ?? '';
+    this.parentId = person.parent_id;
+    this.dialogOpen = true;
+  }
+
+  private resetDialog(): void {
+    this.dialogPerson = null;
+    this.dialogError = null;
+    this.saving = false;
+    this.name = '';
+    this.gender = 'm';
+    this.status = true;
+    this.bornDate = '';
+    this.diedDate = '';
+    this.spouseName = '';
+    this.notes = '';
+    this.parentId = null;
+    this.dialogFamilyId = null;
+  }
+
+  closeDialog(): void { this.dialogOpen = false; }
+
+  async save(): Promise<void> {
+    this.dialogError = null;
+    if (!this.name) { this.dialogError = this.i18n.t('personForm.nameRequired'); return; }
+    this.saving = true;
+    try {
+      if (this.dialogPerson) {
+        await this.api.put(`/persons/${this.dialogPerson.id}`, {
+          name: this.name, gender: this.gender,
+          status: this.diedDate ? false : this.status,
+          born_date: this.bornDate || null, died_date: this.diedDate || null,
+          spouse_name: this.spouseName || null, notes: this.notes || null,
+          parent_id: this.parentId,
+        });
+      } else {
+        if (this.dialogFamilyId === null) { this.dialogError = this.i18n.t('personForm.selectFamily'); this.saving = false; return; }
+        await this.api.post('/persons', {
+          family_id: this.dialogFamilyId, parent_id: this.parentId,
+          name: this.name, gender: this.gender,
+          status: this.diedDate ? false : this.status,
+          born_date: this.bornDate || null, died_date: this.diedDate || null,
+          spouse_name: this.spouseName || null, notes: this.notes || null,
+        });
+      }
+      this.dialogOpen = false;
+      await this.load();
+    } catch (err: unknown) {
+      this.dialogError = extractApiError(err, this.i18n.t('common.error'));
+    } finally {
+      this.saving = false;
+      this.cd.detectChanges();
     }
-    return person.spouse_name;
+  }
+
+  async remove(person: Person): Promise<void> {
+    if (!window.confirm(this.i18n.t('persons.deleteConfirm', { name: person.name }))) return;
+    try {
+      await this.api.delete(`/persons/${person.id}`);
+      await this.load();
+    } catch (err: unknown) {
+      this.error = extractApiError(err, this.i18n.t('common.error'));
+      this.cd.detectChanges();
+    }
   }
 }
