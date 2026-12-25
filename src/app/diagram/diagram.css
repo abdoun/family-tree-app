@@ -1,61 +1,33 @@
-/* Tree layout and connector lines. Colours match the stone/emerald palette. */
+/* Vertical tree layout and connector lines. Logical properties keep RTL mirroring. */
 
-.branch {
+.v-branch {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
 }
 
-.children {
-  position: relative;
+.v-children {
   display: flex;
-  padding-top: 20px;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-inline-start: 1.25rem;
+  padding-inline-start: 1.25rem;
+  padding-top: 0.5rem;
+  border-inline-start: 2px solid #d6d3d1; /* stone-300 */
 }
 
-/* Stem from the parent card down to the sibling bar */
-.children::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  inset-inline-start: 50%;
-  height: 20px;
-  border-left: 2px solid #d6d3d1;
-}
-
-.child {
+.v-child {
   position: relative;
-  padding: 20px 8px 0;
 }
 
-/* Horizontal bar joining siblings (logical offsets so it mirrors in RTL) */
-.child::before {
+/* Horizontal stub from the vertical line to the child card */
+.v-child::before {
   content: '';
   position: absolute;
-  top: 0;
-  inset-inline: 0;
+  top: 1.25rem;
+  inset-inline-start: -1.25rem;
+  width: 1.25rem;
   border-top: 2px solid #d6d3d1;
-}
-
-.child:first-child::before {
-  inset-inline-start: 50%;
-}
-
-.child:last-child::before {
-  inset-inline-end: 50%;
-}
-
-.child:only-child::before {
-  display: none;
-}
-
-/* Vertical stub from the sibling bar to the child card */
-.child::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  inset-inline-start: 50%;
-  height: 20px;
-  border-left: 2px solid #d6d3d1;
 }
 
 .node-card {

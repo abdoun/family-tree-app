@@ -40,14 +40,14 @@
           }
         </div>
       } @else {
-        <div class="flex min-w-max items-start justify-center gap-10">
+        <div class="flex flex-col gap-4">
           @for (root of roots; track root.id) {
             <ng-container [ngTemplateOutlet]="branch" [ngTemplateOutletContext]="{ $implicit: root }" />
           }
         </div>
 
         @if (canEdit) {
-          <div class="mt-8 flex justify-center">
+          <div class="mt-6">
             <button class="btn btn-secondary btn-sm" type="button" (click)="openAddRoot()">
               + {{ 'diagram.addRoot' | t }}
             </button>
@@ -60,8 +60,8 @@
 
 <!-- Recursive branch: one person card plus its children -->
 <ng-template #branch let-person>
-  <div class="branch">
-    <div class="node-card flex w-52 flex-col gap-1.5 rounded-xl border border-stone-200 bg-white p-3 shadow-sm">
+  <div class="v-branch">
+    <div class="node-card flex w-full max-w-md flex-col gap-1.5 rounded-xl border border-stone-200 bg-white p-3 shadow-sm">
       <div class="flex items-center gap-2">
         <span [class]="avatarClass(person.gender)">{{ initials(person.name) }}</span>
         <div class="min-w-0 flex-1">
@@ -122,9 +122,9 @@
     </div>
 
     @if (person.children && person.children.length > 0) {
-      <div class="children">
+      <div class="v-children">
         @for (child of person.children; track child.id) {
-          <div class="child">
+          <div class="v-child">
             <ng-container [ngTemplateOutlet]="branch" [ngTemplateOutletContext]="{ $implicit: child }" />
           </div>
         }
