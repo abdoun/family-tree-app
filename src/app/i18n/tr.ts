@@ -78,6 +78,7 @@ export const tr: Record<TranslationKey, string> = {
   'persons.empty': 'Kişi bulunamadı.',
   'persons.colName': 'Ad',
   'persons.colGender': 'Cinsiyet',
+  'persons.colStatus': 'Durum',
   'persons.deleteConfirm': '"{name}" kişisi silinsin mi?',
 
   // Person form

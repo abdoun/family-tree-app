@@ -78,6 +78,7 @@ export const de: Record<TranslationKey, string> = {
   'persons.empty': 'Keine Personen gefunden.',
   'persons.colName': 'Name',
   'persons.colGender': 'Geschlecht',
+  'persons.colStatus': 'Status',
   'persons.deleteConfirm': 'Person "{name}" löschen?',
 
   // Person form

@@ -76,6 +76,7 @@ export const en = {
   'persons.empty': 'No persons found.',
   'persons.colName': 'Name',
   'persons.colGender': 'Gender',
+  'persons.colStatus': 'Status',
   'persons.deleteConfirm': 'Delete person "{name}"?',
 
   // Person form

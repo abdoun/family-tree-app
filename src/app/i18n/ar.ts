@@ -78,6 +78,7 @@ export const ar: Record<TranslationKey, string> = {
   'persons.empty': 'لا يوجد أشخاص.',
   'persons.colName': 'الاسم',
   'persons.colGender': 'الجنس',
+  'persons.colStatus': 'الحالة',
   'persons.deleteConfirm': 'حذف الشخص "{name}"؟',
 
   // Person form
