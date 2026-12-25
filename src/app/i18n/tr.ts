@@ -88,6 +88,7 @@ export const tr: Record<TranslationKey, string> = {
   'personForm.namePlaceholder': 'Ad soyad',
   'personForm.gender': 'Cinsiyet',
   'personForm.activeMember': 'Hayatta',
+  'personForm.deceased': 'Vefat etti',
   'personForm.bornDate': 'Doğum tarihi',
   'personForm.diedDate': 'Ölüm tarihi',
   'personForm.sectionFamily': 'Aile ve ilişkiler',

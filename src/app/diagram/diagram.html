@@ -83,9 +83,9 @@
       }
 
       <div class="flex items-center justify-between gap-1">
-        <span [class]="person.status ? 'badge badge-success' : 'badge badge-neutral'">
-          {{ (person.status ? 'common.active' : 'common.inactive') | t }}
-        </span>
+        @if (!isAlive(person)) {
+          <span class="badge badge-neutral">{{ 'common.inactive' | t }}</span>
+        }
 
         @if (canEdit) {
           <div class="flex items-center gap-1">
@@ -161,10 +161,10 @@
             <input
               class="h-4 w-4 rounded border-stone-300 text-emerald-600 focus:ring-emerald-600"
               type="checkbox"
-              name="dialogStatus"
-              [(ngModel)]="status"
+              name="dialogDeceased"
+              [(ngModel)]="deceased"
             />
-            {{ 'personForm.activeMember' | t }}
+            {{ 'personForm.deceased' | t }}
           </label>
 
           <label class="label">

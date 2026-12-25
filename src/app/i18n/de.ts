@@ -88,6 +88,7 @@ export const de: Record<TranslationKey, string> = {
   'personForm.namePlaceholder': 'Vollständiger Name',
   'personForm.gender': 'Geschlecht',
   'personForm.activeMember': 'Lebt',
+  'personForm.deceased': 'Verstorben',
   'personForm.bornDate': 'Geburtsdatum',
   'personForm.diedDate': 'Sterbedatum',
   'personForm.sectionFamily': 'Familie & Beziehungen',

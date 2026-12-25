@@ -41,9 +41,9 @@
                   <span [class]="genderBadge(person.gender)">{{ (person.gender === 'f' ? 'common.female' : 'common.male') | t }}</span>
                 </td>
                 <td>
-                  <span [class]="person.status ? 'badge badge-success' : 'badge badge-neutral'">
-                    {{ (person.status ? 'common.active' : 'common.inactive') | t }}
-                  </span>
+                  @if (!isAlive(person)) {
+                    <span class="badge badge-neutral">{{ 'common.inactive' | t }}</span>
+                  }
                 </td>
                 <td class="text-stone-500">{{ familyName(person.family_id) }}</td>
                 <td>

@@ -48,6 +48,10 @@ export class Persons {
       : 'badge bg-sky-100 text-sky-700';
   }
 
+  isAlive(person: Person): boolean {
+    return !person.died_date && !!person.status;
+  }
+
   async load(): Promise<void> {
     this.loading = true;
     this.error = null;

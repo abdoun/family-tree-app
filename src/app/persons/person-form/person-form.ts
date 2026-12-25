@@ -28,7 +28,10 @@ export class PersonForm implements OnInit {
   parentId: number | null = null;
   name = '';
   gender: Gender = 'm';
-  status = false;
+  status = true;
+
+  get deceased(): boolean { return !this.status; }
+  set deceased(v: boolean) { this.status = !v; }
   bornDate = '';
   diedDate = '';
   spouseName = '';
@@ -103,7 +106,7 @@ export class PersonForm implements OnInit {
         await this.api.put(`/persons/${this.id}`, {
           name: this.name,
           gender: this.gender,
-          status: this.status,
+          status: this.diedDate ? false : this.status,
           born_date: this.bornDate || null,
           died_date: this.diedDate || null,
           spouse_name: this.spouseName || null,
@@ -121,7 +124,7 @@ export class PersonForm implements OnInit {
           parent_id: this.parentId,
           name: this.name,
           gender: this.gender,
-          status: this.status,
+          status: this.diedDate ? false : this.status,
           born_date: this.bornDate || null,
           died_date: this.diedDate || null,
           spouse_name: this.spouseName || null,

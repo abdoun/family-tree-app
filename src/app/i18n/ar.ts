@@ -88,6 +88,7 @@ export const ar: Record<TranslationKey, string> = {
   'personForm.namePlaceholder': 'الاسم الكامل',
   'personForm.gender': 'الجنس',
   'personForm.activeMember': 'على قيد الحياة',
+  'personForm.deceased': 'متوفى',
   'personForm.bornDate': 'تاريخ الميلاد',
   'personForm.diedDate': 'تاريخ الوفاة',
   'personForm.sectionFamily': 'العائلة والعلاقات',

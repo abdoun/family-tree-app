@@ -35,7 +35,10 @@ export class Diagram {
   dialogTitleKey = 'personDialog.newTitle';
   name = '';
   gender: Gender = 'm';
-  status = false;
+  status = true;
+
+  get deceased(): boolean { return !this.status; }
+  set deceased(v: boolean) { this.status = !v; }
   bornDate = '';
   diedDate = '';
   spouseName = '';
@@ -51,6 +54,10 @@ export class Diagram {
   get canEdit(): boolean {
     const role = this.auth.currentUser()?.role;
     return role === 'editor' || role === 'super';
+  }
+
+  isAlive(person: Person): boolean {
+    return !person.died_date && !!person.status;
   }
 
   async load(): Promise<void> {
@@ -157,7 +164,7 @@ export class Diagram {
     this.saving = false;
     this.name = '';
     this.gender = 'm';
-    this.status = false;
+    this.status = true;
     this.bornDate = '';
     this.diedDate = '';
     this.spouseName = '';
@@ -181,7 +188,7 @@ export class Diagram {
         await this.api.put(`/persons/${this.dialogPerson.id}`, {
           name: this.name,
           gender: this.gender,
-          status: this.status,
+          status: this.diedDate ? false : this.status,
           born_date: this.bornDate || null,
           died_date: this.diedDate || null,
           spouse_name: this.spouseName || null,
@@ -199,7 +206,7 @@ export class Diagram {
           parent_id: this.parentId,
           name: this.name,
           gender: this.gender,
-          status: this.status,
+          status: this.diedDate ? false : this.status,
           born_date: this.bornDate || null,
           died_date: this.diedDate || null,
           spouse_name: this.spouseName || null,

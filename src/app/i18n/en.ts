@@ -86,6 +86,7 @@ export const en = {
   'personForm.namePlaceholder': 'Full name',
   'personForm.gender': 'Gender',
   'personForm.activeMember': 'Alive',
+  'personForm.deceased': 'Deceased',
   'personForm.bornDate': 'Born date',
   'personForm.diedDate': 'Died date',
   'personForm.sectionFamily': 'Family & relationships',
