@@ -6,6 +6,7 @@ import { ApiService } from '../api.service';
 import { extractApiError } from '../error';
 import { I18n } from '../i18n/i18n.service';
 import { TranslatePipe } from '../i18n/translate.pipe';
+import type { Family } from '../models';
 
 @Component({
   imports: [FormsModule, TranslatePipe],
@@ -23,6 +24,21 @@ export class Account {
   password = '';
   deleting = false;
   error: string | null = null;
+  private familyNames = new Map<number, string>();
+
+  constructor() {
+    void this.loadFamilyNames();
+  }
+
+  private async loadFamilyNames(): Promise<void> {
+    try {
+      const families = await this.api.getAll<Family>('/families');
+      for (const f of families) this.familyNames.set(f.id, f.name);
+      this.cd.detectChanges();
+    } catch {
+      // Keep the fallback id label if families cannot be loaded.
+    }
+  }
 
   get user() {
     return this.auth.currentUser();
@@ -49,6 +65,9 @@ export class Account {
     }
     if (user.family?.name) {
       return user.family.name;
+    }
+    if (user.family_id && this.familyNames.has(user.family_id)) {
+      return this.familyNames.get(user.family_id)!;
     }
     return user.family_id ? `#${user.family_id}` : '—';
   }

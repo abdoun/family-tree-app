@@ -6,7 +6,7 @@ import { AuthService } from '../auth.service';
 import { I18n } from '../i18n/i18n.service';
 import { TranslatePipe } from '../i18n/translate.pipe';
 import { Icon } from '../shared/icon';
-import type { User } from '../models';
+import type { Family, User } from '../models';
 
 @Component({
   imports: [RouterLink, TranslatePipe, Icon],
@@ -16,6 +16,7 @@ import type { User } from '../models';
 })
 export class Users {
   users: User[] = [];
+  families: Family[] = [];
   loading = true;
   error: string | null = null;
 
@@ -51,10 +52,13 @@ export class Users {
   }
 
   familyName(user: User): string {
-    if (user.family) {
+    if (user.family?.name) {
       return user.family.name;
     }
-    return user.family_id ? `#${user.family_id}` : '—';
+    if (user.family_id) {
+      return this.families.find((f) => f.id === user.family_id)?.name ?? `#${user.family_id}`;
+    }
+    return '—';
   }
 
   async load(): Promise<void> {
@@ -67,6 +71,12 @@ export class Users {
     } finally {
       this.loading = false;
       this.cd.detectChanges();
+    }
+    try {
+      this.families = await this.api.getAll<Family>('/families');
+      this.cd.detectChanges();
+    } catch {
+      // Keep the fallback id label if families cannot be loaded.
     }
   }
 
