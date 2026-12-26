@@ -83,6 +83,7 @@ export class Tree {
       const trees: FamilyTree[] = [];
       for (const family of this.families) {
         const roots = await this.api.getAll<Person>(`/families/${family.id}/tree`);
+        this.sortTree(roots);
         this.collectAll(roots);
         trees.push({ family, roots, nodes: [] });
       }
@@ -94,6 +95,35 @@ export class Tree {
       this.loading = false;
       this.cd.detectChanges();
     }
+  }
+
+  /** Sorts each sibling group by born date (oldest first, unknown last),
+   *  falling back to insert order (created_at, then id) for ties/unknowns. */
+  private sortTree(persons: Person[]): void {
+    persons.sort((a, b) => this.compareByBornOrInsert(a, b));
+    for (const p of persons) {
+      if (p.children?.length) this.sortTree(p.children);
+    }
+  }
+
+  private compareByBornOrInsert(a: Person, b: Person): number {
+    const ab = a.born_date ?? '';
+    const bb = b.born_date ?? '';
+    if (ab && bb) {
+      const byBorn = ab.localeCompare(bb);
+      if (byBorn !== 0) return byBorn;
+    } else if (ab) {
+      return -1;
+    } else if (bb) {
+      return 1;
+    }
+    const ac = a.created_at ?? '';
+    const bc = b.created_at ?? '';
+    if (ac && bc) {
+      const byCreated = ac.localeCompare(bc);
+      if (byCreated !== 0) return byCreated;
+    }
+    return a.id - b.id;
   }
 
   private collectAll(persons: Person[]): void {
