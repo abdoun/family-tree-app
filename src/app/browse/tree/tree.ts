@@ -6,7 +6,8 @@ import { AuthService } from '../../auth.service';
 import { I18n } from '../../i18n/i18n.service';
 import { TranslatePipe } from '../../i18n/translate.pipe';
 import { Icon } from '../../shared/icon';
-import { buildLineage, parentOptionsFrom, type LineageData, type ParentOption } from '../../shared/lineage';
+import { ParentPicker } from '../../shared/parent-picker';
+import { buildLineage, type LineageData } from '../../shared/lineage';
 import type { Family, Person } from '../../models';
 
 type Gender = 'm' | 'f';
@@ -25,7 +26,7 @@ interface FamilyTree {
 }
 
 @Component({
-  imports: [FormsModule, TranslatePipe, Icon],
+  imports: [FormsModule, TranslatePipe, Icon, ParentPicker],
   selector: 'app-tree',
   templateUrl: './tree.html',
   styleUrl: './tree.css',
@@ -45,6 +46,7 @@ export class Tree {
   private lineage: LineageData = { order: [], labels: new Map() };
 
   // dialog state
+  pickerOpen = false;
   dialogOpen = false;
   dialogFamilyId: number | null = null;
   dialogPerson: Person | null = null;
@@ -191,8 +193,24 @@ export class Tree {
     return this.allPersons.filter((p) => p.family_id === familyId);
   }
 
-  parentOptions(): ParentOption[] {
-    return parentOptionsFrom(this.lineage, this.dialogFamilyId, this.dialogPerson?.id ?? null);
+  parentLabel(): string {
+    return this.parentId === null
+      ? this.i18n.t('parentPicker.none')
+      : (this.lineage.labels.get(this.parentId) ?? `#${this.parentId}`);
+  }
+
+  openParentPicker(): void {
+    this.pickerOpen = true;
+  }
+
+  closeParentPicker(): void {
+    this.pickerOpen = false;
+  }
+
+  onParentPicked(id: number | null): void {
+    this.parentId = id;
+    this.pickerOpen = false;
+    this.cd.detectChanges();
   }
 
   openAddRoot(familyId: number): void {

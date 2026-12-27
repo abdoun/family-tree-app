@@ -239,6 +239,13 @@ export const de: Record<TranslationKey, string> = {
   'captcha.incorrect': 'Sicherheitsprüfung fehlgeschlagen. Bitte versuchen Sie es erneut.',
 
   // Consent banner
+  'parentPicker.title': 'Elternteil auswählen',
+  'parentPicker.hint': 'Zuerst den ältesten Vorfahren wählen, dann bis zum Elternteil vorarbeiten.',
+  'parentPicker.path': 'Pfad',
+  'parentPicker.level': 'Generation',
+  'parentPicker.none': 'Kein Elternteil',
+  'parentPicker.use': 'Auswahl übernehmen',
+  'parentPicker.select': 'Auswählen',
   'consent.text': 'Wir möchten Ihre Sprachauswahl in diesem Browser speichern. Sie wird nur mit Ihrer Zustimmung gespeichert.',
   'consent.accept': 'Zustimmen',
   'consent.decline': 'Ablehnen',

@@ -12,6 +12,12 @@ export interface LineageData {
   labels: Map<number, string>;
 }
 
+export interface TreeIndex {
+  roots: Person[];
+  byId: Map<number, Person>;
+  childrenOf: Map<number, Person[]>;
+}
+
 // First Strong Isolate / Pop Directional Isolate: keeps each name's own
 // direction (Arabic, Turkish, German, English) intact when mixed in one label,
 // independent of the UI's LTR/RTL direction.
@@ -21,15 +27,9 @@ const PDI = '\u2069';
 // in English, Arabic (RTL), Turkish and German.
 const SEPARATOR = ' / ';
 
-/**
- * Builds ordered parent-picker options with lineage labels such as
- * "grandfather / father / person" so repeated names can be told apart
- * when choosing a parent.
- *
- * Accepts either nested tree data (roots with `children`) or a flat
- * `Person[]` with `parent_id` links.
- */
-export function buildLineage(persons: Person[], maxAncestors = 3): LineageData {
+/** Indexes either nested tree data (roots with `children`) or a flat
+ *  `Person[]` with `parent_id` links. */
+export function buildTree(persons: Person[]): TreeIndex {
   const nested = persons.some((p) => p.children?.length);
   const flat: Person[] = [];
   const byId = new Map<number, Person>();
@@ -66,7 +66,47 @@ export function buildLineage(persons: Person[], maxAncestors = 3): LineageData {
     }
   }
 
-  const roots = flat.filter((p) => p.parent_id === null || !byId.has(p.parent_id));
+  return {
+    roots: flat.filter((p) => p.parent_id === null || !byId.has(p.parent_id)),
+    byId,
+    childrenOf,
+  };
+}
+
+/** Ancestor chain from root to the given person (inclusive). */
+export function ancestorsOf(index: TreeIndex, id: number): Person[] {
+  const path: Person[] = [];
+  const seen = new Set<number>();
+  let current = index.byId.get(id);
+  while (current && !seen.has(current.id)) {
+    seen.add(current.id);
+    path.unshift(current);
+    const parent = current.parent_id !== null ? index.byId.get(current.parent_id) : undefined;
+    current = parent;
+  }
+  return path;
+}
+
+/** Descendant ids of the given person (inclusive), used to prevent cycles. */
+export function subtreeIds(index: TreeIndex, id: number): Set<number> {
+  const out = new Set<number>();
+  const stack = [id];
+  while (stack.length) {
+    const cur = stack.pop()!;
+    if (out.has(cur)) continue;
+    out.add(cur);
+    for (const child of index.childrenOf.get(cur) ?? []) stack.push(child.id);
+  }
+  return out;
+}
+
+/**
+ * Builds ordered parent-picker options with lineage labels such as
+ * "grandfather / father / person" so repeated names can be told apart
+ * when choosing a parent.
+ */
+export function buildLineage(persons: Person[], maxAncestors = 3): LineageData {
+  const index = buildTree(persons);
   const order: Person[] = [];
   const labels = new Map<number, string>();
   const ancestors: string[] = [];
@@ -86,17 +126,17 @@ export function buildLineage(persons: Person[], maxAncestors = 3): LineageData {
     );
 
     ancestors.push(person.name);
-    for (const child of childrenOf.get(person.id) ?? []) {
+    for (const child of index.childrenOf.get(person.id) ?? []) {
       walk(child);
     }
     ancestors.pop();
   };
 
-  for (const root of roots) {
+  for (const root of index.roots) {
     walk(root);
   }
   // Include any nodes unreachable from roots (e.g. cyclic data) exactly once.
-  for (const p of flat) {
+  for (const p of index.byId.values()) {
     if (!labels.has(p.id)) walk(p);
   }
 

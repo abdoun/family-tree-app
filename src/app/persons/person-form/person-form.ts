@@ -5,13 +5,14 @@ import { ApiService } from '../../api.service';
 import { extractApiError } from '../../error';
 import { I18n } from '../../i18n/i18n.service';
 import { TranslatePipe } from '../../i18n/translate.pipe';
-import { buildLineage, parentOptionsFrom, type LineageData, type ParentOption } from '../../shared/lineage';
+import { ParentPicker } from '../../shared/parent-picker';
+import { buildLineage, type LineageData } from '../../shared/lineage';
 import type { Family, Person } from '../../models';
 
 type Gender = 'm' | 'f';
 
 @Component({
-  imports: [FormsModule, RouterLink, TranslatePipe],
+  imports: [FormsModule, RouterLink, TranslatePipe, ParentPicker],
   selector: 'app-person-form',
   templateUrl: './person-form.html',
   styleUrl: './person-form.css',
@@ -40,6 +41,7 @@ export class PersonForm implements OnInit {
   families: Family[] = [];
   persons: Person[] = [];
   private lineage: LineageData = { order: [], labels: new Map() };
+  pickerOpen = false;
   error: string | null = null;
   loading = false;
 
@@ -90,8 +92,28 @@ export class PersonForm implements OnInit {
     }
   }
 
-  parentOptions(): ParentOption[] {
-    return parentOptionsFrom(this.lineage, this.familyId, this.id ? Number(this.id) : null);
+  parentLabel(): string {
+    return this.parentId === null
+      ? this.i18n.t('parentPicker.none')
+      : (this.lineage.labels.get(this.parentId) ?? `#${this.parentId}`);
+  }
+
+  get excludeId(): number | null {
+    return this.id ? Number(this.id) : null;
+  }
+
+  openParentPicker(): void {
+    this.pickerOpen = true;
+  }
+
+  closeParentPicker(): void {
+    this.pickerOpen = false;
+  }
+
+  onParentPicked(id: number | null): void {
+    this.parentId = id;
+    this.pickerOpen = false;
+    this.cd.detectChanges();
   }
 
   async submit(): Promise<void> {

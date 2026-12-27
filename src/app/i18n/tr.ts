@@ -239,6 +239,13 @@ export const tr: Record<TranslationKey, string> = {
   'captcha.incorrect': 'Güvenlik kontrolü yanlış. Lütfen tekrar deneyin.',
 
   // Consent banner
+  'parentPicker.title': 'Ebeveyn seç',
+  'parentPicker.hint': 'Önce en yaşlı atayı seçin, ardından ebeveyne doğru ilerleyin.',
+  'parentPicker.path': 'Yol',
+  'parentPicker.level': 'Nesil',
+  'parentPicker.none': 'Ebeveyn yok',
+  'parentPicker.use': 'Seçileni kullan',
+  'parentPicker.select': 'Seç',
   'consent.text': 'Dil seçiminizi bu tarayıcıda saklamak istiyoruz. Yalnızca onay verirseniz saklanır.',
   'consent.accept': 'İzin ver',
   'consent.decline': 'Reddet',

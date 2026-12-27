@@ -50,15 +50,17 @@
         </select>
       </label>
 
-      <label class="label">
-        {{ 'personForm.parentOptional' | t }}
-        <select class="input" name="parentId" [(ngModel)]="parentId">
-          <option [value]="null">—</option>
-          @for (p of parentOptions(); track p.id) {
-            <option [value]="p.id">{{ p.label }}</option>
+      <div class="label">
+        <span>{{ 'personForm.parentOptional' | t }}</span>
+        <div class="flex items-center gap-2">
+          <button type="button" class="input cursor-pointer truncate text-start" (click)="openParentPicker()">
+            {{ parentLabel() }}
+          </button>
+          @if (parentId !== null) {
+            <button type="button" class="btn btn-secondary btn-sm" (click)="onParentPicked(null)" [title]="'parentPicker.none' | t">✕</button>
           }
-        </select>
-      </label>
+        </div>
+      </div>
 
       <label class="label sm:col-span-2">
         {{ 'personForm.spouseName' | t }}
@@ -83,3 +85,14 @@
     </div>
   </form>
 </div>
+
+@if (pickerOpen) {
+  <app-parent-picker
+    [persons]="persons"
+    [familyId]="familyId"
+    [excludeId]="excludeId"
+    [selectedId]="parentId"
+    (closed)="closeParentPicker()"
+    (picked)="onParentPicked($event)"
+  />
+}

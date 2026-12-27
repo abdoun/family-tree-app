@@ -239,6 +239,13 @@ export const ar: Record<TranslationKey, string> = {
   'captcha.incorrect': 'فشل التحقق الأمني. يرجى المحاولة مرة أخرى.',
 
   // Consent banner
+  'parentPicker.title': 'اختيار الأب',
+  'parentPicker.hint': 'اختر الجد الأكبر أولاً، ثم انتقل إلى الأب المطلوب.',
+  'parentPicker.path': 'المسار',
+  'parentPicker.level': 'الجيل',
+  'parentPicker.none': 'بدون أب',
+  'parentPicker.use': 'استخدام المحدد',
+  'parentPicker.select': 'اختيار',
   'consent.text': 'نود حفظ اختيارك للغة في هذا المتصفح. لن يُحفظ إلا بموافقتك.',
   'consent.accept': 'موافقة',
   'consent.decline': 'رفض',

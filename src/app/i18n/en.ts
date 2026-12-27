@@ -237,6 +237,13 @@ export const en = {
   'captcha.incorrect': 'Incorrect security check. Please try again.',
 
   // Consent banner
+  'parentPicker.title': 'Select parent',
+  'parentPicker.hint': 'Choose the oldest ancestor first, then drill down to the parent.',
+  'parentPicker.path': 'Path',
+  'parentPicker.level': 'Generation',
+  'parentPicker.none': 'No parent',
+  'parentPicker.use': 'Use selected',
+  'parentPicker.select': 'Select',
   'consent.text': 'We would like to save your language choice in this browser. It is only stored if you agree.',
   'consent.accept': 'Allow',
   'consent.decline': 'Decline',

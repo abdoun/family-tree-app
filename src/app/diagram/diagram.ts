@@ -7,13 +7,14 @@ import { AuthService } from '../auth.service';
 import { I18n } from '../i18n/i18n.service';
 import { TranslatePipe } from '../i18n/translate.pipe';
 import { Icon } from '../shared/icon';
-import { buildLineage, parentOptionsFrom, type LineageData, type ParentOption } from '../shared/lineage';
+import { ParentPicker } from '../shared/parent-picker';
+import { buildLineage, type LineageData } from '../shared/lineage';
 import type { Family, Person } from '../models';
 
 type Gender = 'm' | 'f';
 
 @Component({
-  imports: [FormsModule, NgTemplateOutlet, TranslatePipe, Icon],
+  imports: [FormsModule, NgTemplateOutlet, TranslatePipe, Icon, ParentPicker],
   selector: 'app-diagram',
   templateUrl: './diagram.html',
   styleUrl: './diagram.css',
@@ -33,6 +34,7 @@ export class Diagram {
   private lineage: LineageData = { order: [], labels: new Map() };
 
   // Person dialog state
+  pickerOpen = false;
   dialogOpen = false;
   dialogPerson: Person | null = null;
   dialogTitleKey = 'personDialog.newTitle';
@@ -114,8 +116,24 @@ export class Diagram {
     void this.loadTree();
   }
 
-  parentOptions(): ParentOption[] {
-    return parentOptionsFrom(this.lineage, this.familyId, this.dialogPerson?.id ?? null);
+  parentLabel(): string {
+    return this.parentId === null
+      ? this.i18n.t('parentPicker.none')
+      : (this.lineage.labels.get(this.parentId) ?? `#${this.parentId}`);
+  }
+
+  openParentPicker(): void {
+    this.pickerOpen = true;
+  }
+
+  closeParentPicker(): void {
+    this.pickerOpen = false;
+  }
+
+  onParentPicked(id: number | null): void {
+    this.parentId = id;
+    this.pickerOpen = false;
+    this.cd.detectChanges();
   }
 
   initials(name: string): string {

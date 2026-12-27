@@ -156,15 +156,17 @@
             <input class="input" type="date" name="dialogDied" [(ngModel)]="diedDate" />
           </label>
 
-          <label class="label sm:col-span-2">
-            {{ 'personForm.parentOptional' | t }}
-            <select class="input" name="dialogParent" [(ngModel)]="parentId">
-              <option [value]="null">—</option>
-              @for (p of parentOptions(); track p.id) {
-                <option [value]="p.id">{{ p.label }}</option>
+          <div class="label sm:col-span-2">
+            <span>{{ 'personForm.parentOptional' | t }}</span>
+            <div class="flex items-center gap-2">
+              <button type="button" class="input cursor-pointer truncate text-start" (click)="openParentPicker()">
+                {{ parentLabel() }}
+              </button>
+              @if (parentId !== null) {
+                <button type="button" class="btn btn-secondary btn-sm" (click)="onParentPicked(null)" [title]="'parentPicker.none' | t">✕</button>
               }
-            </select>
-          </label>
+            </div>
+          </div>
 
           <label class="label sm:col-span-2">
             {{ 'personForm.spouseName' | t }}
@@ -190,4 +192,15 @@
       </form>
     </div>
   </div>
+}
+
+@if (pickerOpen) {
+  <app-parent-picker
+    [persons]="roots"
+    [familyId]="familyId"
+    [excludeId]="dialogPerson?.id ?? null"
+    [selectedId]="parentId"
+    (closed)="closeParentPicker()"
+    (picked)="onParentPicked($event)"
+  />
 }
