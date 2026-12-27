@@ -161,7 +161,7 @@
             <select class="input" name="dialogParent" [(ngModel)]="parentId">
               <option [value]="null">—</option>
               @for (p of parentOptions(); track p.id) {
-                <option [value]="p.id">{{ p.name }}</option>
+                <option [value]="p.id">{{ p.label }}</option>
               }
             </select>
           </label>

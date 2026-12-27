@@ -6,6 +6,7 @@ import { AuthService } from '../../auth.service';
 import { I18n } from '../../i18n/i18n.service';
 import { TranslatePipe } from '../../i18n/translate.pipe';
 import { Icon } from '../../shared/icon';
+import { buildLineage, parentOptionsFrom, type LineageData, type ParentOption } from '../../shared/lineage';
 import type { Family, Person } from '../../models';
 
 type Gender = 'm' | 'f';
@@ -41,6 +42,7 @@ export class Tree {
   loading = true;
   error: string | null = null;
   private collapsed = new Set<number>();
+  private lineage: LineageData = { order: [], labels: new Map() };
 
   // dialog state
   dialogOpen = false;
@@ -81,13 +83,16 @@ export class Tree {
       this.families = await this.api.getAll<Family>('/families');
       this.allPersons = [];
       const trees: FamilyTree[] = [];
+      const allRoots: Person[] = [];
       for (const family of this.families) {
         const roots = await this.api.getAll<Person>(`/families/${family.id}/tree`);
         this.sortTree(roots);
         this.collectAll(roots);
+        allRoots.push(...roots);
         trees.push({ family, roots, nodes: [] });
       }
       this.familyTrees = trees;
+      this.lineage = buildLineage(allRoots);
       this.rebuildNodes();
     } catch (err: unknown) {
       this.error = extractApiError(err, this.i18n.t('common.error'));
@@ -186,9 +191,8 @@ export class Tree {
     return this.allPersons.filter((p) => p.family_id === familyId);
   }
 
-  parentOptions(): Person[] {
-    if (this.dialogFamilyId === null) return [];
-    return this.familyPersons(this.dialogFamilyId).filter((p) => p.id !== this.dialogPerson?.id);
+  parentOptions(): ParentOption[] {
+    return parentOptionsFrom(this.lineage, this.dialogFamilyId, this.dialogPerson?.id ?? null);
   }
 
   openAddRoot(familyId: number): void {

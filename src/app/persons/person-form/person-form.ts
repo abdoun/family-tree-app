@@ -5,6 +5,7 @@ import { ApiService } from '../../api.service';
 import { extractApiError } from '../../error';
 import { I18n } from '../../i18n/i18n.service';
 import { TranslatePipe } from '../../i18n/translate.pipe';
+import { buildLineage, parentOptionsFrom, type LineageData, type ParentOption } from '../../shared/lineage';
 import type { Family, Person } from '../../models';
 
 type Gender = 'm' | 'f';
@@ -38,6 +39,7 @@ export class PersonForm implements OnInit {
   notes = '';
   families: Family[] = [];
   persons: Person[] = [];
+  private lineage: LineageData = { order: [], labels: new Map() };
   error: string | null = null;
   loading = false;
 
@@ -76,7 +78,8 @@ export class PersonForm implements OnInit {
   async loadOptions(): Promise<void> {
     try {
       this.families = await this.api.getAll<Family>('/families');
-      this.persons = await this.api.getAll<Person>('/persons');
+      this.persons = await this.api.getAllPages<Person>('/persons');
+      this.lineage = buildLineage(this.persons);
       if (!this.editing && this.familyId === null && this.families.length > 0) {
         this.familyId = this.families[0].id;
       }
@@ -87,11 +90,8 @@ export class PersonForm implements OnInit {
     }
   }
 
-  parentOptions(): Person[] {
-    if (this.familyId === null) {
-      return [];
-    }
-    return this.persons.filter((p) => p.family_id === this.familyId && p.id !== Number(this.id));
+  parentOptions(): ParentOption[] {
+    return parentOptionsFrom(this.lineage, this.familyId, this.id ? Number(this.id) : null);
   }
 
   async submit(): Promise<void> {

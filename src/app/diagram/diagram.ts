@@ -7,6 +7,7 @@ import { AuthService } from '../auth.service';
 import { I18n } from '../i18n/i18n.service';
 import { TranslatePipe } from '../i18n/translate.pipe';
 import { Icon } from '../shared/icon';
+import { buildLineage, parentOptionsFrom, type LineageData, type ParentOption } from '../shared/lineage';
 import type { Family, Person } from '../models';
 
 type Gender = 'm' | 'f';
@@ -29,6 +30,7 @@ export class Diagram {
   allPersons: Person[] = [];
   loading = true;
   error: string | null = null;
+  private lineage: LineageData = { order: [], labels: new Map() };
 
   // Person dialog state
   dialogOpen = false;
@@ -90,6 +92,7 @@ export class Diagram {
       this.roots = await this.api.getAll<Person>(`/families/${this.familyId}/tree`);
       this.allPersons = [];
       this.collect(this.roots);
+      this.lineage = buildLineage(this.roots);
     } catch (err: unknown) {
       this.error = extractApiError(err, this.i18n.t('common.error'));
     } finally {
@@ -111,8 +114,8 @@ export class Diagram {
     void this.loadTree();
   }
 
-  parentOptions(): Person[] {
-    return this.allPersons.filter((p) => p.id !== this.dialogPerson?.id);
+  parentOptions(): ParentOption[] {
+    return parentOptionsFrom(this.lineage, this.familyId, this.dialogPerson?.id ?? null);
   }
 
   initials(name: string): string {
