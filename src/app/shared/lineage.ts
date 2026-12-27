@@ -12,15 +12,24 @@ export interface LineageData {
   labels: Map<number, string>;
 }
 
+// First Strong Isolate / Pop Directional Isolate: keeps each name's own
+// direction (Arabic, Turkish, German, English) intact when mixed in one label,
+// independent of the UI's LTR/RTL direction.
+const FSI = '\u2068';
+const PDI = '\u2069';
+// Direction-neutral separator (no bidi-mirrored arrows) that reads the same
+// in English, Arabic (RTL), Turkish and German.
+const SEPARATOR = ' / ';
+
 /**
  * Builds ordered parent-picker options with lineage labels such as
- * "grandfather → father → person → child1, child2…" so repeated names
- * can be told apart when choosing a parent.
+ * "grandfather / father / person" so repeated names can be told apart
+ * when choosing a parent.
  *
  * Accepts either nested tree data (roots with `children`) or a flat
  * `Person[]` with `parent_id` links.
  */
-export function buildLineage(persons: Person[], maxAncestors = 3, maxChildren = 3): LineageData {
+export function buildLineage(persons: Person[], maxAncestors = 3): LineageData {
   const nested = persons.some((p) => p.children?.length);
   const flat: Person[] = [];
   const byId = new Map<number, Person>();
@@ -63,20 +72,18 @@ export function buildLineage(persons: Person[], maxAncestors = 3, maxChildren = 
   const ancestors: string[] = [];
   const visited = new Set<number>();
 
+  const isolate = (name: string): string => `${FSI}${name}${PDI}`;
+
   const walk = (person: Person): void => {
     if (visited.has(person.id)) return;
     visited.add(person.id);
     order.push(person);
     const shown = ancestors.slice(-maxAncestors);
     const prefix = ancestors.length > maxAncestors ? ['…'] : [];
-    const parts = [...prefix, ...shown, person.name];
-
-    const kids = childrenOf.get(person.id) ?? [];
-    if (kids.length) {
-      const preview = kids.slice(0, maxChildren).map((c) => c.name).join('، ');
-      parts.push(kids.length > maxChildren ? `${preview}…` : preview);
-    }
-    labels.set(person.id, parts.join(' → '));
+    labels.set(
+      person.id,
+      [...prefix, ...shown.map(isolate), isolate(person.name)].join(SEPARATOR),
+    );
 
     ancestors.push(person.name);
     for (const child of childrenOf.get(person.id) ?? []) {
