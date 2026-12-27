@@ -43,7 +43,7 @@ export class Login {
       await this.auth.login(this.email, this.password, captcha.challengeId, captcha.answer);
       await this.router.navigate(['/tree']);
     } catch (err: unknown) {
-      this.error = extractApiError(err, this.i18n.t('common.error'));
+      this.error = extractApiError(err, this.i18n);
       this.captcha()?.refresh();
     } finally {
       this.loading = false;

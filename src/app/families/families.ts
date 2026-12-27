@@ -45,7 +45,7 @@ export class Families {
       this.families = await this.api.getAll<Family>('/families');
       this.canCreate = this.currentUser?.role === 'super';
     } catch (err: unknown) {
-      this.error = extractApiError(err, this.i18n.t('common.error'));
+      this.error = extractApiError(err, this.i18n);
     } finally {
       this.loading = false;
       this.cd.detectChanges();
@@ -60,7 +60,7 @@ export class Families {
       await this.api.delete(`/families/${family.id}`);
       await this.load();
     } catch (err: unknown) {
-      this.error = extractApiError(err, this.i18n.t('common.error'));
+      this.error = extractApiError(err, this.i18n);
     }
   }
 }

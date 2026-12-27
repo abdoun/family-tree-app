@@ -67,7 +67,7 @@ export class Users {
     try {
       this.users = await this.api.getAll<User>('/users');
     } catch (err: unknown) {
-      this.error = extractApiError(err, this.i18n.t('common.error'));
+      this.error = extractApiError(err, this.i18n);
     } finally {
       this.loading = false;
       this.cd.detectChanges();
@@ -91,7 +91,7 @@ export class Users {
       await this.api.delete(`/users/${user.id}`);
       await this.load();
     } catch (err: unknown) {
-      this.error = extractApiError(err, this.i18n.t('common.error'));
+      this.error = extractApiError(err, this.i18n);
     }
   }
 }

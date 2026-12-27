@@ -71,7 +71,7 @@ export class PersonForm implements OnInit {
       this.parentId = person.parent_id;
       this.familyId = person.family_id;
     } catch (err: unknown) {
-      this.error = extractApiError(err, this.i18n.t('common.error'));
+      this.error = extractApiError(err, this.i18n);
     } finally {
       this.cd.detectChanges();
     }
@@ -155,7 +155,7 @@ export class PersonForm implements OnInit {
       }
       await this.router.navigate(['/persons']);
     } catch (err: unknown) {
-      this.error = extractApiError(err, this.i18n.t('common.error'));
+      this.error = extractApiError(err, this.i18n);
     } finally {
       this.loading = false;
     }

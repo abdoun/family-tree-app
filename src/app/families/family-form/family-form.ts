@@ -44,7 +44,7 @@ export class FamilyForm implements OnInit {
       this.name = family.name;
       this.description = family.description ?? '';
     } catch (err: unknown) {
-      this.error = extractApiError(err, this.i18n.t('common.error'));
+      this.error = extractApiError(err, this.i18n);
     } finally {
       this.cd.detectChanges();
     }
@@ -65,7 +65,7 @@ export class FamilyForm implements OnInit {
       }
       await this.router.navigate(['/families']);
     } catch (err: unknown) {
-      this.error = extractApiError(err, this.i18n.t('common.error'));
+      this.error = extractApiError(err, this.i18n);
     } finally {
       this.loading = false;
     }

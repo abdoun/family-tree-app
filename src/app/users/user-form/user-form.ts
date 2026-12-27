@@ -58,7 +58,7 @@ export class UserForm implements OnInit {
       this.familyId = this.user.family_id;
       this.isActive = !!this.user.is_active;
     } catch (err: unknown) {
-      this.error = extractApiError(err, this.i18n.t('common.error'));
+      this.error = extractApiError(err, this.i18n);
     } finally {
       this.cd.detectChanges();
     }
@@ -131,7 +131,7 @@ export class UserForm implements OnInit {
       }
       await this.router.navigate(['/users']);
     } catch (err: unknown) {
-      this.error = extractApiError(err, this.i18n.t('common.error'));
+      this.error = extractApiError(err, this.i18n);
     } finally {
       this.loading = false;
     }

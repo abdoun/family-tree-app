@@ -58,7 +58,7 @@ export class Register {
       });
       await this.router.navigate(['/login'], { queryParams: { registered: '1' } });
     } catch (err: unknown) {
-      this.error = extractApiError(err, this.i18n.t('common.error'));
+      this.error = extractApiError(err, this.i18n);
       this.captcha()?.refresh();
     } finally {
       this.loading = false;

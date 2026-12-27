@@ -87,7 +87,7 @@ export class Account {
       this.auth.clearSession();
       await this.router.navigate(['/login']);
     } catch (err: unknown) {
-      this.error = extractApiError(err, this.i18n.t('common.error'));
+      this.error = extractApiError(err, this.i18n);
     } finally {
       this.deleting = false;
       this.cd.detectChanges();

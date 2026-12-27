@@ -77,7 +77,7 @@ export class Diagram {
         await this.loadTree();
       }
     } catch (err: unknown) {
-      this.error = extractApiError(err, this.i18n.t('common.error'));
+      this.error = extractApiError(err, this.i18n);
     } finally {
       this.loading = false;
       this.cd.detectChanges();
@@ -96,7 +96,7 @@ export class Diagram {
       this.collect(this.roots);
       this.lineage = buildLineage(this.roots);
     } catch (err: unknown) {
-      this.error = extractApiError(err, this.i18n.t('common.error'));
+      this.error = extractApiError(err, this.i18n);
     } finally {
       this.loading = false;
       this.cd.detectChanges();
@@ -238,7 +238,7 @@ export class Diagram {
       this.dialogOpen = false;
       await this.loadTree();
     } catch (err: unknown) {
-      this.dialogError = extractApiError(err, this.i18n.t('common.error'));
+      this.dialogError = extractApiError(err, this.i18n);
     } finally {
       this.saving = false;
       this.cd.detectChanges();
@@ -253,7 +253,7 @@ export class Diagram {
       await this.api.delete(`/persons/${person.id}`);
       await this.loadTree();
     } catch (err: unknown) {
-      this.error = extractApiError(err, this.i18n.t('common.error'));
+      this.error = extractApiError(err, this.i18n);
       this.cd.detectChanges();
     }
   }

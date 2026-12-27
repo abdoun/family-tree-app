@@ -84,7 +84,7 @@ export class Persons {
       this.all = await this.api.getAllPages<Person>('/persons');
       this.applyFilter(false);
     } catch (err: unknown) {
-      this.error = extractApiError(err, this.i18n.t('common.error'));
+      this.error = extractApiError(err, this.i18n);
     } finally {
       this.loading = false;
       this.cd.detectChanges();
@@ -153,7 +153,7 @@ export class Persons {
       await this.api.delete(`/persons/${person.id}`);
       await this.load();
     } catch (err: unknown) {
-      this.error = extractApiError(err, this.i18n.t('common.error'));
+      this.error = extractApiError(err, this.i18n);
       this.cd.detectChanges();
     }
   }

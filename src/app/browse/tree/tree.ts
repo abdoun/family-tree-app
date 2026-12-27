@@ -97,7 +97,7 @@ export class Tree {
       this.lineage = buildLineage(allRoots);
       this.rebuildNodes();
     } catch (err: unknown) {
-      this.error = extractApiError(err, this.i18n.t('common.error'));
+      this.error = extractApiError(err, this.i18n);
     } finally {
       this.loading = false;
       this.cd.detectChanges();
@@ -288,7 +288,7 @@ export class Tree {
       this.dialogOpen = false;
       await this.load();
     } catch (err: unknown) {
-      this.dialogError = extractApiError(err, this.i18n.t('common.error'));
+      this.dialogError = extractApiError(err, this.i18n);
     } finally {
       this.saving = false;
       this.cd.detectChanges();
@@ -301,7 +301,7 @@ export class Tree {
       await this.api.delete(`/persons/${person.id}`);
       await this.load();
     } catch (err: unknown) {
-      this.error = extractApiError(err, this.i18n.t('common.error'));
+      this.error = extractApiError(err, this.i18n);
       this.cd.detectChanges();
     }
   }
