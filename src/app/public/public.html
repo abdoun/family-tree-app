@@ -1,0 +1,72 @@
+<div class="flex flex-col gap-6">
+  @if (loading) {
+    <div class="flex items-center gap-3 text-sm text-stone-500">
+      <span class="spinner"></span> {{ 'tree.loading' | t }}
+    </div>
+  } @else if (notFound) {
+    <div class="empty-state">
+      <span class="text-3xl">🔒</span>
+      <p>{{ 'public.notFound' | t }}</p>
+      <a class="btn btn-secondary" routerLink="/login">{{ 'public.home' | t }}</a>
+    </div>
+  } @else if (family) {
+    <div>
+      <div class="flex flex-wrap items-center gap-2">
+        <h1 class="page-title">{{ family.name }}</h1>
+        <span class="badge bg-emerald-100 text-emerald-800">{{ 'public.readOnly' | t }}</span>
+      </div>
+      @if (family.description) {
+        <p class="page-subtitle">{{ family.description }}</p>
+      }
+    </div>
+
+    @if (roots.length === 0) {
+      <div class="empty-state">
+        <span class="text-3xl">🌳</span>
+        <p>{{ 'tree.empty' | t }}</p>
+      </div>
+    } @else {
+      <div class="card p-4">
+        <ul class="flex flex-col gap-1 text-sm">
+          @for (root of roots; track root.id) {
+            <li>
+              <ng-container
+                [ngTemplateOutlet]="node"
+                [ngTemplateOutletContext]="{ $implicit: root, depth: 0 }"
+              />
+            </li>
+          }
+        </ul>
+      </div>
+    }
+  }
+</div>
+
+<ng-template #node let-person let-depth="depth">
+  <div class="flex flex-wrap items-center gap-2 py-1" [style.paddingInlineStart.rem]="depth * 1.5">
+    @if (depth > 0) {
+      <span class="text-stone-300">└</span>
+    }
+    <span class="font-medium text-stone-900">{{ person.name }}</span>
+    @if (person.born_date || person.died_date) {
+      <span class="text-xs text-stone-500">
+        {{ person.born_date || '—' }}@if (person.died_date) { – {{ person.died_date }} }
+      </span>
+    }
+    @if (!person.status || person.died_date) {
+      <span class="badge badge-neutral">{{ 'common.dead' | t }}</span>
+    }
+  </div>
+  @if (person.children?.length) {
+    <ul>
+      @for (child of person.children; track child.id) {
+        <li>
+          <ng-container
+            [ngTemplateOutlet]="node"
+            [ngTemplateOutletContext]="{ $implicit: child, depth: depth + 1 }"
+          />
+        </li>
+      }
+    </ul>
+  }
+</ng-template>

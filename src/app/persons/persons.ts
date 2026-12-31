@@ -7,6 +7,7 @@ import { AuthService } from '../auth.service';
 import { I18n } from '../i18n/i18n.service';
 import { TranslatePipe } from '../i18n/translate.pipe';
 import { Icon } from '../shared/icon';
+import { downloadCsv, fileStamp } from '../shared/export';
 import type { Family, Person } from '../models';
 
 @Component({
@@ -160,5 +161,31 @@ export class Persons {
 
   familyName(id: number): string {
     return this.families.find((f) => f.id === id)?.name ?? `#${id}`;
+  }
+
+  exportCsv(): void {
+    const headers = [
+      this.i18n.t('export.name'),
+      this.i18n.t('export.family'),
+      this.i18n.t('export.father'),
+      this.i18n.t('export.gender'),
+      this.i18n.t('export.status'),
+      this.i18n.t('export.born'),
+      this.i18n.t('export.died'),
+      this.i18n.t('export.spouse'),
+      this.i18n.t('export.notes'),
+    ];
+    const rows = this.filtered.map((p) => [
+      p.name,
+      this.familyName(p.family_id),
+      p.parent?.name ?? '',
+      p.gender === 'f' ? this.i18n.t('common.female') : this.i18n.t('common.male'),
+      this.isAlive(p) ? '' : this.i18n.t('export.deceased'),
+      p.born_date ?? '',
+      p.died_date ?? '',
+      p.spouse_name ?? '',
+      p.notes ?? '',
+    ]);
+    downloadCsv(`persons-${fileStamp()}.csv`, headers, rows);
   }
 }

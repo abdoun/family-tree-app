@@ -3,6 +3,7 @@ import { ActivatedRoute } from '@angular/router';
 import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { ApiService } from '../../api.service';
+import { AuthService } from '../../auth.service';
 import { extractApiError } from '../../error';
 import { I18n } from '../../i18n/i18n.service';
 import { TranslatePipe } from '../../i18n/translate.pipe';
@@ -16,6 +17,7 @@ import type { Family } from '../../models';
 })
 export class FamilyForm implements OnInit {
   private api = inject(ApiService);
+  private auth = inject(AuthService);
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   private cd = inject(ChangeDetectorRef);
@@ -24,7 +26,12 @@ export class FamilyForm implements OnInit {
   id: string | null = null;
   name = '';
   description = '';
+  isPublic = false;
   error: string | null = null;
+
+  get isSuper(): boolean {
+    return this.auth.currentUser()?.role === 'super';
+  }
   loading = false;
 
   ngOnInit(): void {
@@ -43,6 +50,7 @@ export class FamilyForm implements OnInit {
       const family = await this.api.getOne<Family>(`/families/${this.id}`);
       this.name = family.name;
       this.description = family.description ?? '';
+      this.isPublic = !!family.is_public;
     } catch (err: unknown) {
       this.error = extractApiError(err, this.i18n);
     } finally {
@@ -58,10 +66,15 @@ export class FamilyForm implements OnInit {
     }
     this.loading = true;
     try {
+      const body = {
+        name: this.name,
+        description: this.description || null,
+        is_public: this.isSuper ? this.isPublic : false,
+      };
       if (this.id) {
-        await this.api.put(`/families/${this.id}`, { name: this.name, description: this.description || null });
+        await this.api.put(`/families/${this.id}`, body);
       } else {
-        await this.api.post('/families', { name: this.name, description: this.description || null });
+        await this.api.post('/families', body);
       }
       await this.router.navigate(['/families']);
     } catch (err: unknown) {

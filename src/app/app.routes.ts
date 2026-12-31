@@ -13,11 +13,13 @@ import { PersonForm } from './persons/person-form/person-form';
 import { Users } from './users/users';
 import { UserForm } from './users/user-form/user-form';
 import { Privacy } from './privacy/privacy';
+import { PublicFamily } from './public/public';
 
 export const routes: Routes = [
   { path: 'login', component: Login },
   { path: 'register', component: Register },
   { path: 'privacy', component: Privacy },
+  { path: 'public/:id', component: PublicFamily },
   { path: '', pathMatch: 'full', redirectTo: 'tree' },
   { path: 'tree', component: Tree, canActivate: [AuthGuard] },
   { path: 'diagram', component: Diagram, canActivate: [AuthGuard] },

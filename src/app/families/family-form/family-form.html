@@ -12,6 +12,13 @@
       <textarea class="input" name="description" [(ngModel)]="description" rows="3" [placeholder]="'familyForm.descriptionPlaceholder' | t"></textarea>
     </label>
 
+    @if (isSuper) {
+      <label class="flex items-center gap-2 text-sm text-stone-700">
+        <input class="h-4 w-4 rounded border-stone-300 text-emerald-600 focus:ring-emerald-600" type="checkbox" name="isPublic" [(ngModel)]="isPublic" />
+        {{ 'familyForm.published' | t }}
+      </label>
+    }
+
     @if (error) {
       <p class="alert-error">{{ error }}</p>
     }

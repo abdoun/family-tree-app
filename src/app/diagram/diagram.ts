@@ -9,6 +9,7 @@ import { TranslatePipe } from '../i18n/translate.pipe';
 import { Icon } from '../shared/icon';
 import { ParentPicker } from '../shared/parent-picker';
 import { buildLineage, type LineageData } from '../shared/lineage';
+import { downloadTreePdf, fileStamp, pdfLabels } from '../shared/export';
 import type { Family, Person } from '../models';
 
 type Gender = 'm' | 'f';
@@ -114,6 +115,18 @@ export class Diagram {
 
   onFamilyChange(): void {
     void this.loadTree();
+  }
+
+  exportPdf(): void {
+    const family = this.families.find((f) => f.id === this.familyId);
+    downloadTreePdf(
+      `family-diagram-${fileStamp()}.pdf`,
+      this.i18n.t('export.titleDiagram'),
+      family?.name ?? '',
+      this.roots,
+      this.i18n.lang() === 'ar' ? 'rtl' : 'ltr',
+      pdfLabels(this.i18n),
+    );
   }
 
   parentLabel(): string {

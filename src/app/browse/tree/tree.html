@@ -4,7 +4,16 @@
       <h1 class="page-title">{{ 'tree.title' | t }}</h1>
       <p class="page-subtitle">{{ 'tree.subtitle' | t }}</p>
     </div>
-    @if (hasAnyChildren()) {
+    <div class="flex flex-wrap gap-2">
+      @if (canEdit) {
+        <button class="btn btn-secondary btn-sm" type="button" (click)="exportCsv()">
+          {{ 'export.csvTree' | t }}
+        </button>
+        <button class="btn btn-secondary btn-sm" type="button" (click)="exportPdf()">
+          {{ 'export.pdf' | t }}
+        </button>
+      }
+      @if (hasAnyChildren()) {
       <div class="flex gap-2">
         <button class="btn btn-secondary btn-sm" type="button" (click)="expandAll()" [title]="'tree.expandAll' | t" [attr.aria-label]="'tree.expandAll' | t">
           <app-icon name="chevron-down" [size]="16" />
@@ -15,7 +24,8 @@
           {{ 'tree.collapseAll' | t }}
         </button>
       </div>
-    }
+      }
+    </div>
   </div>
 
   @if (loading) {

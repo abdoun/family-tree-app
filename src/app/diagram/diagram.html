@@ -4,6 +4,12 @@
       <h1 class="page-title">{{ 'diagram.title' | t }}</h1>
       <p class="page-subtitle">{{ 'diagram.subtitle' | t }}</p>
     </div>
+    <div class="flex flex-wrap items-end gap-3">
+      @if (canEdit && roots.length > 0) {
+        <button class="btn btn-secondary btn-sm" type="button" (click)="exportPdf()">
+          {{ 'export.pdf' | t }}
+        </button>
+      }
     @if (families.length > 0) {
       <label class="label w-full max-w-xs">
         {{ 'diagram.family' | t }}
@@ -14,6 +20,7 @@
         </select>
       </label>
     }
+    </div>
   </div>
 
   @if (loading) {

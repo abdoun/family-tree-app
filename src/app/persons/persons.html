@@ -4,11 +4,16 @@
       <h1 class="page-title">{{ 'persons.title' | t }}</h1>
       <p class="page-subtitle">{{ 'persons.subtitle' | t }}</p>
     </div>
-    @if (canCreate) {
-      <a class="btn btn-primary" routerLink="/persons/new" [title]="'persons.new' | t" [attr.aria-label]="'persons.new' | t">
-        <app-icon name="plus" [size]="16" />
-      </a>
-    }
+    <div class="flex flex-wrap gap-2">
+      @if (canCreate) {
+        <button class="btn btn-secondary" type="button" (click)="exportCsv()">
+          {{ 'export.csvPersons' | t }}
+        </button>
+        <a class="btn btn-primary" routerLink="/persons/new" [title]="'persons.new' | t" [attr.aria-label]="'persons.new' | t">
+          <app-icon name="plus" [size]="16" />
+        </a>
+      }
+    </div>
   </div>
 
   <div class="card p-4">

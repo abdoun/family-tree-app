@@ -17,6 +17,7 @@ export interface Family {
   name: string;
   description: string | null;
   owner_id: number;
+  is_public?: boolean;
   owner?: User | null;
   persons_count?: number;
   created_at?: string;

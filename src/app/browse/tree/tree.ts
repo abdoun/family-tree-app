@@ -8,6 +8,7 @@ import { TranslatePipe } from '../../i18n/translate.pipe';
 import { Icon } from '../../shared/icon';
 import { ParentPicker } from '../../shared/parent-picker';
 import { buildLineage, type LineageData } from '../../shared/lineage';
+import { downloadCsv, downloadTreePdf, fileStamp, pdfLabels, treeToCsvRows } from '../../shared/export';
 import type { Family, Person } from '../../models';
 
 type Gender = 'm' | 'f';
@@ -180,6 +181,41 @@ export class Tree {
 
   hasAnyChildren(): boolean {
     return this.allPersons.some((p) => p.children && p.children.length > 0);
+  }
+
+  exportCsv(): void {
+    const headers = [
+      this.i18n.t('export.family'),
+      this.i18n.t('export.generation'),
+      this.i18n.t('export.ancestors'),
+      this.i18n.t('export.name'),
+      this.i18n.t('export.gender'),
+      this.i18n.t('export.status'),
+      this.i18n.t('export.born'),
+      this.i18n.t('export.died'),
+      this.i18n.t('export.spouse'),
+      this.i18n.t('export.notes'),
+    ];
+    const rows: Array<Array<string | number | null | undefined>> = [];
+    for (const ft of this.familyTrees) {
+      for (const row of treeToCsvRows(ft.roots)) {
+        rows.push([ft.family.name, ...row]);
+      }
+    }
+    downloadCsv(`family-tree-${fileStamp()}.csv`, headers, rows);
+  }
+
+  exportPdf(): void {
+    const roots = this.familyTrees.flatMap((ft) => ft.roots);
+    const subtitle = this.familyTrees.map((ft) => ft.family.name).join(' · ');
+    downloadTreePdf(
+      `family-tree-${fileStamp()}.pdf`,
+      this.i18n.t('export.titleTree'),
+      subtitle,
+      roots,
+      this.i18n.lang() === 'ar' ? 'rtl' : 'ltr',
+      pdfLabels(this.i18n),
+    );
   }
 
   personSpouseName(person: Person): string | null {
